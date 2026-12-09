@@ -1,0 +1,345 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:ReliquaryCobblestone;assembly=ReliquaryCobblestoneCompanion"
+      UseLayoutRounding="True" SnapsToDevicePixels="True" TextOptions.TextFormattingMode="Display"
+      Background="{DynamicResource ReliquaryStoneBrush}">
+    <Grid.Resources>
+        <Style x:Key="NoticePanel" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ReliquaryWellBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="1" />
+        </Style>
+        <Style x:Key="NoticeRivet" TargetType="Image">
+            <Setter Property="Source" Value="{DynamicResource ReliquaryCornerRivet}" />
+            <Setter Property="Width" Value="10" />
+            <Setter Property="Height" Value="10" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+            <Setter Property="RenderOptions.BitmapScalingMode" Value="NearestNeighbor" />
+        </Style>
+        <Style x:Key="NoticeSection" TargetType="ContentControl">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Stretch" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Border Style="{StaticResource NoticePanel}">
+                            <Grid>
+                                <ContentPresenter />
+                                <Image Style="{StaticResource NoticeRivet}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                                <Image Style="{StaticResource NoticeRivet}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                                <Image Style="{StaticResource NoticeRivet}" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+                                <Image Style="{StaticResource NoticeRivet}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NoticeHeader" TargetType="ContentControl">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="MinHeight" Value="55" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContentControl">
+                        <Border Background="{DynamicResource ReliquaryPlateBrush}"
+                                BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                <Border Margin="2,1,2,1" BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}"
+                                        BorderThickness="0,0,0,1" IsHitTestVisible="False" />
+                                <ContentPresenter Margin="14,8" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NoticeHeading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontWeight" Value="Normal" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="NoticeHeaderIcon" TargetType="Path">
+            <Setter Property="Fill" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+            <Setter Property="RenderOptions.EdgeMode" Value="Aliased" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="Width" Value="17" />
+            <Setter Property="Height" Value="17" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0,0,9,0" />
+        </Style>
+        <Style x:Key="NoticePlate" TargetType="ButtonBase">
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Background" Value="{DynamicResource ReliquaryPlateBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ButtonBase">
+                        <Grid>
+                            <Border x:Name="Plate" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2">
+                                <Grid>
+                                    <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                    <Border BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}"
+                                            BorderThickness="1" IsHitTestVisible="False" />
+                                    <Path Data="M0,0 H7 V2 H4 V4 H2 V7 H0 Z"
+                                          Fill="{DynamicResource ReliquaryBrassLightBrush}"
+                                          HorizontalAlignment="Left" VerticalAlignment="Top"
+                                          RenderOptions.EdgeMode="Aliased" IsHitTestVisible="False" />
+                                    <Path Data="M7,7 H0 V5 H3 V3 H5 V0 H7 Z"
+                                          Fill="{DynamicResource ReliquaryBrassLightBrush}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                          RenderOptions.EdgeMode="Aliased" IsHitTestVisible="False" />
+                                    <Viewbox Margin="{TemplateBinding Padding}" StretchDirection="DownOnly"
+                                             HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <ContentPresenter RecognizesAccessKey="True" />
+                                    </Viewbox>
+                                </Grid>
+                            </Border>
+                            <Border x:Name="FocusRing" Visibility="Collapsed" Margin="2"
+                                    IsHitTestVisible="False" BorderThickness="2"
+                                    BorderBrush="{DynamicResource ReliquaryFocusBrush}" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="FocusRing" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Plate" Property="Background" Value="{DynamicResource ReliquaryShadowBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="NoticeAction" TargetType="Button" BasedOn="{StaticResource NoticePlate}" />
+        <Style x:Key="NoticeLargeAction" TargetType="Button" BasedOn="{StaticResource NoticeAction}">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Height" Value="38" />
+        </Style>
+        <Style x:Key="NoticePool" TargetType="RadioButton" BasedOn="{StaticResource NoticePlate}">
+            <Setter Property="Height" Value="38" />
+            <Setter Property="MinWidth" Value="108" />
+            <Setter Property="Margin" Value="0,0,7,4" />
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                    <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Grid.Resources>
+    <ScrollViewer x:Name="NoticeScroll" Margin="0,31,0,0"
+                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Border Style="{StaticResource NoticePanel}" Margin="10,0,10,10" VerticalAlignment="Top">
+            <StackPanel x:Name="BoardContents" Margin="10">
+                <ContentControl x:Name="NoticeTitleBanner" Style="{StaticResource NoticeSection}" Margin="0,0,0,8" Focusable="False">
+                    <ContentControl Style="{StaticResource NoticeHeader}">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Left" Width="39" Height="39" Margin="0,0,10,0"
+                                    BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}"
+                                    Background="{DynamicResource ReliquaryMeterWellBrush}" VerticalAlignment="Center">
+                                <Image Source="{DynamicResource ReliquaryNoticeBoardArt}" Width="30" Height="29"
+                                       RenderOptions.BitmapScalingMode="NearestNeighbor" />
+                            </Border>
+                            <TextBlock Text="The Notice Board" Style="{StaticResource NoticeHeading}" FontSize="26"
+                                       AutomationProperties.HeadingLevel="Level1" />
+                        </DockPanel>
+                    </ContentControl>
+                </ContentControl>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Button x:Name="OpenSettings" Style="{StaticResource NoticeLargeAction}" Content="Settings" Margin="6,0,0,4" />
+                        <Button x:Name="OpenLibrary" MinWidth="102" Style="{StaticResource NoticeLargeAction}" Content="Library" Margin="6,0,0,4" />
+                    </StackPanel>
+                    <WrapPanel x:Name="PickPools">
+                        <RadioButton x:Name="InstalledPool" GroupName="NoticePool" Content="Installed"
+                                     Style="{StaticResource NoticePool}" IsChecked="True" />
+                        <RadioButton x:Name="UnplayedPool" GroupName="NoticePool" Content="Unplayed"
+                                     Style="{StaticResource NoticePool}" />
+                        <RadioButton x:Name="AddedPool" GroupName="NoticePool" Content="Recently Added"
+                                     Style="{StaticResource NoticePool}" />
+                    </WrapPanel>
+                </Grid>
+                <Border x:Name="Milestone" Style="{StaticResource NoticePanel}" Visibility="Collapsed" Margin="0,0,0,8">
+                    <DockPanel x:Name="MilestoneContent" Margin="7,4" />
+                </Border>
+                <Grid x:Name="Board">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition x:Name="BoardLeft" Width="5*" />
+                        <ColumnDefinition x:Name="BoardRight" Width="3*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ContentControl x:Name="PicksSection" Grid.Row="0" Grid.Column="0"
+                                    Style="{StaticResource NoticeSection}" Margin="0,0,6,12">
+                        <DockPanel>
+                            <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                <DockPanel>
+                                    <Button x:Name="Shuffle" DockPanel.Dock="Right" Style="{StaticResource NoticeLargeAction}"
+                                            Content="Shuffle" Margin="8,0,0,0" />
+                                    <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                          Data="{DynamicResource ReliquaryPixelNext}" />
+                                    <TextBlock Text="Pick Something to Play" Style="{StaticResource NoticeHeading}"
+                                               AutomationProperties.HeadingLevel="Level2" />
+                                </DockPanel>
+                            </ContentControl>
+                            <StackPanel x:Name="PicksContent" Margin="10" />
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl x:Name="ContinueSection" Grid.Row="0" Grid.Column="1"
+                                    Style="{StaticResource NoticeSection}" Margin="6,0,0,12">
+                        <DockPanel>
+                            <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                <DockPanel>
+                                    <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                          Data="{DynamicResource ReliquaryGlyphPlay}" />
+                                    <TextBlock Text="Continue Playing" Style="{StaticResource NoticeHeading}"
+                                               AutomationProperties.HeadingLevel="Level2" />
+                                </DockPanel>
+                            </ContentControl>
+                            <StackPanel x:Name="ContinueContent" Margin="10" />
+                        </DockPanel>
+                    </ContentControl>
+                    <Grid x:Name="BoardQueues" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                            <ColumnDefinition />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <ContentControl x:Name="SpotlightSection" Style="{StaticResource NoticeSection}" Visibility="Collapsed">
+                            <DockPanel>
+                                <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                    <WrapPanel>
+                                        <DockPanel Height="32" Margin="0,2,12,2">
+                                            <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                                  Data="{DynamicResource ReliquaryPixelPlaylist}" />
+                                            <TextBlock Text="Playlist Spotlight" Style="{StaticResource NoticeHeading}"
+                                                       AutomationProperties.HeadingLevel="Level2" />
+                                        </DockPanel>
+                                        <ComboBox x:Name="SpotlightChoice" Style="{DynamicResource ReliquaryBrassCombo}"
+                                                  Height="32" Width="230" Margin="0,2,0,2" DisplayMemberPath="Name"
+                                                  AutomationProperties.Name="Playlist pinned to the Notice Board" />
+                                    </WrapPanel>
+                                </ContentControl>
+                                <StackPanel Margin="10,8,10,8">
+                                    <local:CenteredCardPanel x:Name="SpotlightCards" ItemWidth="236" />
+                                    <TextBlock x:Name="SpotlightSummary" Margin="0,0,5,0" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextBrushDarker}" />
+                                    <TextBlock x:Name="SpotlightMessage" Margin="0,4,5,0" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource ReliquaryBrassLightBrush}" Visibility="Collapsed"
+                                               AutomationProperties.LiveSetting="Polite" />
+                                </StackPanel>
+                            </DockPanel>
+                        </ContentControl>
+                        <ContentControl x:Name="UpNextSection" Grid.ColumnSpan="6" Style="{StaticResource NoticeSection}">
+                            <DockPanel>
+                                <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                    <DockPanel>
+                                        <TextBlock x:Name="UpNextCount" DockPanel.Dock="Right" Margin="8,0,0,0"
+                                                   VerticalAlignment="Center" FontFamily="{DynamicResource ReliquaryActionFont}"
+                                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                                        <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                              Data="{DynamicResource ReliquaryPixelNext}" />
+                                        <TextBlock Text="Up Next" Style="{StaticResource NoticeHeading}"
+                                                   AutomationProperties.HeadingLevel="Level2" />
+                                    </DockPanel>
+                                </ContentControl>
+                                <StackPanel Margin="10,8,10,8">
+                                    <TextBlock x:Name="UpNextMessage" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextBrushDarker}"
+                                               AutomationProperties.LiveSetting="Polite" />
+                                    <local:CenteredCardPanel x:Name="UpNextCards" ItemWidth="236" />
+                                </StackPanel>
+                            </DockPanel>
+                        </ContentControl>
+                        <ContentControl x:Name="RoutineReminderSection" Style="{StaticResource NoticeSection}" Visibility="Collapsed">
+                            <DockPanel>
+                                <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                    <DockPanel>
+                                        <TextBlock x:Name="RoutineReminderCount" DockPanel.Dock="Right" Margin="8,0,0,0"
+                                                   VerticalAlignment="Center" Foreground="{DynamicResource ReliquaryBrassLightBrush}"
+                                                   FontFamily="{DynamicResource ReliquaryActionFont}" />
+                                        <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                              Data="{DynamicResource ReliquaryPixelChecklist}" />
+                                        <TextBlock Text="Routine Reminders" Style="{StaticResource NoticeHeading}"
+                                                   AutomationProperties.HeadingLevel="Level2" />
+                                    </DockPanel>
+                                </ContentControl>
+                                <StackPanel Margin="10,8,10,8">
+                                    <StackPanel x:Name="RoutineReminderItems" />
+                                    <Button x:Name="ToggleRoutineReminders" Content="Show all" Style="{StaticResource NoticeAction}"
+                                            HorizontalAlignment="Left" Margin="0,3,0,0" Visibility="Collapsed" />
+                                </StackPanel>
+                            </DockPanel>
+                        </ContentControl>
+                    </Grid>
+                    <ContentControl x:Name="PlayedSection" Grid.Row="2" Grid.Column="0"
+                                    Style="{StaticResource NoticeSection}" Margin="0,0,6,0">
+                        <DockPanel>
+                            <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                <DockPanel>
+                                    <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                          Data="{DynamicResource ReliquaryPixelActivity}" />
+                                    <TextBlock Text="Recently Played" Style="{StaticResource NoticeHeading}"
+                                               AutomationProperties.HeadingLevel="Level2" />
+                                </DockPanel>
+                            </ContentControl>
+                            <StackPanel x:Name="PlayedContent" Margin="10" />
+                        </DockPanel>
+                    </ContentControl>
+                    <ContentControl x:Name="AddedSection" Grid.Row="2" Grid.Column="1"
+                                    Style="{StaticResource NoticeSection}" Margin="6,0,0,0">
+                        <DockPanel>
+                            <ContentControl DockPanel.Dock="Top" Style="{StaticResource NoticeHeader}">
+                                <DockPanel>
+                                    <Path DockPanel.Dock="Left" Style="{StaticResource NoticeHeaderIcon}"
+                                          Data="{DynamicResource ReliquaryPixelLibrary}" />
+                                    <TextBlock Text="Recently Added" Style="{StaticResource NoticeHeading}"
+                                               AutomationProperties.HeadingLevel="Level2" />
+                                </DockPanel>
+                            </ContentControl>
+                            <StackPanel x:Name="AddedContent" Margin="10" />
+                        </DockPanel>
+                    </ContentControl>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Grid>

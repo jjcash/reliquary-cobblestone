@@ -1,0 +1,69 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" UseLayoutRounding="True"
+      Background="{DynamicResource ReliquaryStoneBrush}">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,31,0,0">
+        <Border Margin="10,0,10,10" Padding="10" Background="{DynamicResource ReliquaryWellBrush}"
+                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+            <StackPanel>
+                <ContentControl Content="Play Next" Tag="{DynamicResource ReliquaryPixelNext}"
+                                Style="{DynamicResource ReliquarySectionBanner}" FontSize="24" Margin="0,0,0,8" />
+                <WrapPanel Margin="0,0,0,4">
+                    <CheckBox x:Name="InstalledOnly" Content="Installed only" IsChecked="True"
+                              Style="{DynamicResource ReliquaryPixelCheckBox}" Margin="2,0,8,7" />
+                    <CheckBox x:Name="UnplayedOnly" Content="Unplayed only" IsChecked="True"
+                              Style="{DynamicResource ReliquaryPixelCheckBox}" Margin="0,0,8,7" />
+                    <Button x:Name="Refresh" Content="Refresh" Style="{DynamicResource ReliquaryBrassAction}"
+                            MinHeight="32" Margin="0,0,6,7" />
+                </WrapPanel>
+                <TextBlock x:Name="Feedback" Visibility="Collapsed" TextWrapping="Wrap" Margin="2,0,0,7"
+                           AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                <UniformGrid x:Name="Shelves" Columns="2">
+                    <HeaderedContentControl Header="By length" Tag="{DynamicResource ReliquaryPixelHourglass}"
+                                             Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,6,8">
+                        <StackPanel>
+                            <WrapPanel>
+                                <ComboBox x:Name="LengthMethod" Width="145" Height="36" Margin="0,0,6,8"
+                                          Style="{DynamicResource ReliquaryBrassCombo}" AutomationProperties.Name="Length filter method" />
+                                <ComboBox x:Name="Length" DisplayMemberPath="Label" SelectedValuePath="Id" Width="205" Height="36"
+                                          Style="{DynamicResource ReliquaryBrassCombo}" Margin="0,0,6,8"
+                                          AutomationProperties.Name="HowLongToBeat time range" />
+                                <WrapPanel x:Name="BudgetControls" Visibility="Collapsed">
+                                    <DockPanel Margin="0,0,8,8">
+                                        <TextBlock DockPanel.Dock="Right" Text="min" Margin="5,0,0,0" VerticalAlignment="Center"
+                                                   Foreground="{DynamicResource TextBrushDarker}" />
+                                        <TextBox x:Name="BudgetMinutes" Text="60" Width="55" Height="36" Padding="5,0"
+                                                 VerticalContentAlignment="Center" AutomationProperties.Name="Time budget in minutes"
+                                                 Foreground="{DynamicResource TextBrush}" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                                 BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" />
+                                    </DockPanel>
+                                    <ComboBox x:Name="BudgetGoal" Width="153" Height="36" Margin="0,0,6,8"
+                                              Style="{DynamicResource ReliquaryBrassCombo}" AutomationProperties.Name="HowLongToBeat play goal" />
+                                </WrapPanel>
+                            </WrapPanel>
+                            <TextBlock x:Name="BudgetNote" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,0,0,8"
+                                       Foreground="{DynamicResource TextBrushDarker}" AutomationProperties.LiveSetting="Polite" />
+                            <StackPanel x:Name="LengthResults" />
+                        </StackPanel>
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="By genre" Tag="{DynamicResource ReliquaryPixelTag}"
+                                             Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,6,8">
+                        <StackPanel>
+                            <ComboBox x:Name="Genre" DisplayMemberPath="Label" SelectedValuePath="Id" Width="205"
+                                      Style="{DynamicResource ReliquaryBrassCombo}" HorizontalAlignment="Left"
+                                      AutomationProperties.Name="Recommendation genre" Height="36" Margin="0,0,0,8" />
+                            <StackPanel x:Name="GenreResults" />
+                        </StackPanel>
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="Recent releases" Tag="{DynamicResource ReliquaryPixelNews}"
+                                             Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,6,8">
+                        <StackPanel x:Name="RecentResults" />
+                    </HeaderedContentControl>
+                    <HeaderedContentControl Header="Older releases" Tag="{DynamicResource ReliquaryPixelLibrary}"
+                                             Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,6,8">
+                        <StackPanel x:Name="OlderResults" />
+                    </HeaderedContentControl>
+                </UniformGrid>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Grid>

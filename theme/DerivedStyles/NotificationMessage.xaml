@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="NotificationMessage" TargetType="Button">
+        <Setter Property="Command" Value="{Binding ActivateCommand}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding Text}" />
+        <Setter Property="Margin" Value="7,6,7,1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="NoticePlate" Background="{DynamicResource ReliquaryPlateBrush}"
+                            BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <DockPanel Margin="7,6,5,6">
+                                <Button DockPanel.Dock="Right" Margin="6,0,0,0" VerticalAlignment="Top"
+                                        Style="{DynamicResource ReliquaryPanelIconButton}" Command="{Binding CloseCommand}"
+                                        ToolTip="{DynamicResource LOCDismiss}" AutomationProperties.Name="{DynamicResource LOCDismiss}">
+                                    <Path Data="{DynamicResource ReliquaryPixelClose}" Style="{DynamicResource ReliquaryPanelIcon}" Width="12" Height="12" />
+                                </Button>
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                           Foreground="{TemplateBinding Foreground}" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="NoticePlate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="NoticePlate" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="NoticePlate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

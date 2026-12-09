@@ -1,0 +1,141 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <Grid.Resources>
+        <Style x:Key="RoutineAction" TargetType="Button" BasedOn="{StaticResource ReliquaryBrassAction}">
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="Margin" Value="0,0,6,5" />
+        </Style>
+        <Style x:Key="RoutineCheck" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Padding" Value="3,4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <DockPanel>
+                                <Border x:Name="CheckFrame" DockPanel.Dock="Left" Width="21" Height="21" Margin="0,0,7,0"
+                                        VerticalAlignment="Center" BorderThickness="1"
+                                        BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" Background="{DynamicResource ReliquaryMeterWellBrush}">
+                                    <Grid>
+                                        <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                        <Path x:Name="CheckMark" Data="M0,6 H3 V9 H5 V7 H7 V5 H9 V3 H12 V6 H10 V8 H8 V10 H6 V12 H3 V10 H0 Z"
+                                              Width="13" Height="13" Stretch="Uniform" Visibility="Collapsed"
+                                              RenderOptions.EdgeMode="Aliased" Fill="{DynamicResource ReliquaryBrassLightBrush}" />
+                                    </Grid>
+                                </Border>
+                                <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" />
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                                <Setter TargetName="CheckFrame" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="CheckFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="5,3" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Row" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                BorderThickness="2,1,1,1" BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}"
+                                Margin="0,0,0,4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                                <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    <Border BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+            Background="{DynamicResource ReliquaryWellBrush}">
+        <StackPanel Margin="11">
+            <ContentControl Content="Routines" Tag="{DynamicResource ReliquaryPixelChecklist}"
+                            Style="{DynamicResource ReliquarySectionBanner}" FontSize="20" Margin="0,0,0,9" />
+            <WrapPanel>
+                <ComboBox x:Name="RoutineChoices" Style="{DynamicResource ReliquaryBrassCombo}" DisplayMemberPath="Name" Width="230"
+                          MinHeight="32" Margin="0,0,6,5" AutomationProperties.Name="Choose a routine" />
+                <Button x:Name="CreateRoutine" Content="New Routine" Style="{StaticResource RoutineAction}" />
+                <Button x:Name="RenameRoutine" Content="Rename Routine" Style="{StaticResource RoutineAction}" />
+                <Button x:Name="DeleteRoutine" Content="Delete Routine" Style="{StaticResource RoutineAction}" />
+            </WrapPanel>
+            <TextBlock x:Name="Status" Foreground="{DynamicResource ReliquaryBrassLightBrush}"
+                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" Margin="1,0,0,4" />
+            <StackPanel x:Name="Empty" Margin="1,3,0,8">
+                <TextBlock Text="Create a routine for this game or start with an editable template."
+                           Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel x:Name="RoutinePanel" Visibility="Collapsed">
+                <Border Padding="8,5" Margin="0,3,0,8" Background="{DynamicResource ReliquaryPlateBrush}"
+                        BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" BorderThickness="1">
+                    <WrapPanel>
+                        <TextBlock x:Name="Progress" FontFamily="{DynamicResource ReliquaryActionFont}"
+                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" FontSize="14"
+                                   AutomationProperties.LiveSetting="Polite" VerticalAlignment="Center" Margin="0,0,12,4" />
+                        <Button x:Name="ResetRoutine" Content="Reset checklist" Style="{StaticResource RoutineAction}" />
+                        <Button x:Name="UndoReset" Content="Undo reset" Style="{StaticResource RoutineAction}" />
+                        <StackPanel Orientation="Horizontal" Margin="5,0,7,5">
+                            <TextBlock Text="Auto reset" Margin="0,0,8,0" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource ReliquaryActionFont}" />
+                            <ComboBox x:Name="ResetSchedule" Style="{DynamicResource ReliquaryBrassCombo}" Width="155" MinHeight="32"
+                                      AutomationProperties.Name="Automatic checklist reset schedule"
+                                      ToolTip="Daily resets at local midnight. Weekly resets at local midnight on Monday." />
+                        </StackPanel>
+                        <TextBlock x:Name="NextReset" VerticalAlignment="Center" Margin="0,0,4,5"
+                                   Foreground="{DynamicResource TextBrushDarker}" />
+                    </WrapPanel>
+                </Border>
+                <ListBox x:Name="Steps" Background="Transparent" BorderThickness="0" Padding="0"
+                         ScrollViewer.VerticalScrollBarVisibility="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         AutomationProperties.Name="Checklist steps">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding Done, Mode=OneWay}" Style="{StaticResource RoutineCheck}" VerticalContentAlignment="Center"
+                                      AutomationProperties.Name="{Binding Text}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" />
+                            </CheckBox>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <WrapPanel Margin="0,3,0,4">
+                    <Button x:Name="EditStep" Content="Edit Step" Style="{StaticResource RoutineAction}" />
+                    <Button x:Name="MoveStepUp" Content="Move Up" Style="{StaticResource RoutineAction}" />
+                    <Button x:Name="MoveStepDown" Content="Move Down" Style="{StaticResource RoutineAction}" />
+                    <Button x:Name="DeleteStep" Content="Remove Step" Style="{StaticResource RoutineAction}" />
+                </WrapPanel>
+                <DockPanel LastChildFill="True" Margin="0,0,0,4">
+                    <Button x:Name="AddStep" DockPanel.Dock="Right" Content="Add Step" Style="{StaticResource RoutineAction}" Margin="6,0,0,0" />
+                    <TextBox x:Name="StepText" MaxLength="160" MinHeight="32" Padding="6,4"
+                             VerticalContentAlignment="Center" AutomationProperties.Name="New checklist step"
+                             Background="{DynamicResource ReliquaryMeterWellBrush}" Foreground="{DynamicResource TextBrush}"
+                             BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1"
+                             ToolTip="Enter a new step and press Enter or choose Add Step." />
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Grid>

@@ -1,0 +1,444 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" UseLayoutRounding="True" SnapsToDevicePixels="True"
+      Background="{DynamicResource ReliquaryStoneBrush}">
+    <Grid.Resources>
+        <Style x:Key="CheckPanel" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource ReliquaryWellBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style x:Key="CheckHeading" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+        </Style>
+        <Style x:Key="CheckButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Height" Value="32" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryLabelFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Background" Value="{DynamicResource ReliquaryPlateBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Plate" Background="{TemplateBinding Background}" BorderThickness="1"
+                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}">
+                            <Grid>
+                                <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Plate" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Plate" Property="Opacity" Value=".52" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Margin" Value="0,0,6,4" />
+            <Setter Property="Padding" Value="9,3" />
+        </Style>
+        <Style x:Key="CheckCombo" TargetType="ComboBox" BasedOn="{StaticResource ReliquaryBrassCombo}">
+            <Setter Property="MinHeight" Value="32" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="Margin" Value="0,0,6,4" />
+        </Style>
+        <Style x:Key="CheckBadge" TargetType="Border" BasedOn="{StaticResource CheckPanel}">
+            <Setter Property="Background" Value="{DynamicResource ReliquaryPlateBrush}" />
+            <Setter Property="Padding" Value="8,5" />
+        </Style>
+        <Style x:Key="CheckColumnHeader" TargetType="GridViewColumnHeader">
+            <Setter Property="Foreground" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryLabelFont}" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Padding" Value="8,5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GridViewColumnHeader">
+                        <Border Background="{DynamicResource ReliquaryPlateBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                                BorderThickness="0,0,1,1">
+                            <Grid>
+                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" />
+                                <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                                <Thumb x:Name="PART_HeaderGripper" Width="6" HorizontalAlignment="Right"
+                                       Cursor="SizeWE" Background="Transparent" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Role" Value="Padding"><Setter Property="IsHitTestVisible" Value="False" /></Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CheckRow" TargetType="ListViewItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Padding" Value="5,3" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="Row" Background="{TemplateBinding Background}" BorderThickness="2,0,0,0"
+                                BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                            <GridViewRowPresenter Columns="{Binding View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}"
+                                                  Content="{TemplateBinding Content}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{DynamicResource HoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Row" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                                <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="CheckToggle" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Padding" Value="7,4" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="ToggleFrame" Background="{DynamicResource ReliquaryPlateBrush}" BorderThickness="1"
+                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}">
+                            <Grid>
+                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
+                                    <Border Width="17" Height="17" BorderThickness="1" Margin="0,0,7,0"
+                                            Background="{DynamicResource ReliquaryWellBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}">
+                                        <Path x:Name="CheckMark" Data="M0,5 H2 V7 H4 V5 H6 V3 H8 V1 H10 V5 H8 V7 H6 V9 H4 V11 H2 V9 H0 Z"
+                                              Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased"
+                                              Width="11" Height="11" Stretch="Uniform" Visibility="Collapsed" />
+                                    </Border>
+                                    <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True"><Setter TargetName="CheckMark" Property="Visibility" Value="Visible" /></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ToggleFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" /></Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ToggleFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" /></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="ToggleFrame" Property="Opacity" Value=".52" /></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    <Border Margin="10,31,10,10" Style="{StaticResource CheckPanel}">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Background="{DynamicResource ReliquaryPlateBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+                <Grid>
+                    <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                    <DockPanel Margin="11,6">
+                        <Button x:Name="RefreshScan" DockPanel.Dock="Right" Style="{StaticResource CheckButton}"
+                                Content="Refresh" Height="34" MinWidth="91" Margin="10,0,0,0" />
+                        <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelSearch}" Width="26" Height="26"
+                              Fill="{DynamicResource ReliquaryBrassLightBrush}" Margin="0,0,8,0" Stretch="Uniform"
+                              RenderOptions.EdgeMode="Aliased" VerticalAlignment="Center" />
+                        <TextBlock Text="Library Check" Style="{StaticResource CheckHeading}" FontSize="24"
+                                   AutomationProperties.HeadingLevel="Level1" Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <WrapPanel Grid.Row="1" x:Name="IssueButtons" Margin="0,9,0,3" />
+            <DockPanel Grid.Row="2" Margin="0,0,0,8">
+                <Border x:Name="ReviewSummary" DockPanel.Dock="Right" Style="{StaticResource CheckBadge}"
+                        Margin="8,0,0,4" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{DynamicResource ReliquaryPixelScroll}" Fill="{DynamicResource ReliquaryBrassLightBrush}"
+                              Width="14" Height="14" Margin="0,0,6,0" Stretch="Uniform" RenderOptions.EdgeMode="Aliased" />
+                        <TextBlock x:Name="ReviewSummaryText" Foreground="{DynamicResource TextBrush}" />
+                    </StackPanel>
+                </Border>
+                <WrapPanel>
+                    <ComboBox x:Name="ViewMode" Width="164" Style="{StaticResource CheckCombo}"
+                              AutomationProperties.Name="Library Check view" />
+                    <ComboBox x:Name="LibraryFilter" Width="155" Style="{StaticResource CheckCombo}"
+                              AutomationProperties.Name="Library filter" />
+                    <ComboBox x:Name="ManualFilter" Width="185" Style="{StaticResource CheckCombo}" Visibility="Collapsed"
+                              AutomationProperties.Name="Manual availability" />
+                    <ComboBox x:Name="StorageDrive" Width="118" Style="{StaticResource CheckCombo}" Visibility="Collapsed"
+                              AutomationProperties.Name="Filter by install drive" />
+                    <Border Width="244" Height="32" Margin="0,0,6,4" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                            BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+                        <Grid>
+                            <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                            <DockPanel Margin="7,1">
+                                <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelSearch}"
+                                      Fill="{DynamicResource ReliquaryBrassLightBrush}" Width="16" Height="16" Stretch="Uniform"
+                                      Margin="0,0,5,0" VerticalAlignment="Center" RenderOptions.EdgeMode="Aliased" />
+                                <TextBox x:Name="SearchGames" VerticalContentAlignment="Center" Padding="3,0" BorderThickness="0"
+                                         Background="Transparent" Foreground="{DynamicResource TextBrush}"
+                                         AutomationProperties.Name="Search Library Check by game name" ToolTip="Search by game name" />
+                            </DockPanel>
+                            <TextBlock Text="Search games" Margin="32,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"
+                                       Foreground="{DynamicResource TextBrushDarker}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <MultiDataTrigger>
+                                                <MultiDataTrigger.Conditions>
+                                                    <Condition Binding="{Binding Text, ElementName=SearchGames}" Value="" />
+                                                    <Condition Binding="{Binding IsKeyboardFocused, ElementName=SearchGames}" Value="False" />
+                                                </MultiDataTrigger.Conditions>
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </MultiDataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+                    <CheckBox x:Name="StorageUnknown" Content="Unknown size only" Style="{StaticResource CheckToggle}"
+                              Visibility="Collapsed" Margin="0,0,6,4" Height="32" />
+                </WrapPanel>
+            </DockPanel>
+            <Grid Grid.Row="3" x:Name="BodyGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="5*" />
+                    <ColumnDefinition x:Name="RightColumn" Width="4*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition x:Name="ListRow" Height="*" />
+                    <RowDefinition x:Name="InspectorRow" Height="0" />
+                </Grid.RowDefinitions>
+                <Border x:Name="ListPanel" Margin="0,0,6,0" Style="{StaticResource CheckPanel}">
+                    <DockPanel>
+                        <Border x:Name="ImportBar" DockPanel.Dock="Top" Visibility="Collapsed"
+                                Background="{DynamicResource ReliquaryPlateBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                                BorderThickness="0,0,0,1" Padding="7,5,2,1">
+                            <WrapPanel>
+                                <Button x:Name="PreviousImportGame" Style="{StaticResource CheckButton}" Content="Previous" />
+                                <Button x:Name="NextImportGame" Style="{StaticResource CheckButton}" Content="Next" />
+                                <TextBlock x:Name="ImportWindow" Margin="3,0,4,4" TextWrapping="Wrap" MaxWidth="340"
+                                           Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" />
+                            </WrapPanel>
+                        </Border>
+                        <ListView x:Name="GameList" BorderThickness="0" SelectionMode="Single"
+                                  ItemContainerStyle="{StaticResource CheckRow}"
+                                  ScrollViewer.CanContentScroll="True" VirtualizingPanel.IsVirtualizing="True"
+                                  VirtualizingPanel.VirtualizationMode="Recycling"
+                                  AutomationProperties.Name="Games in Library Check">
+                            <ListView.View>
+                                <GridView AllowsColumnReorder="False" ColumnHeaderContainerStyle="{StaticResource CheckColumnHeader}">
+                                    <GridViewColumn x:Name="GameColumn" Header="Game" DisplayMemberBinding="{Binding Name}" Width="205" />
+                                    <GridViewColumn x:Name="MetricColumn" Header="Missing" DisplayMemberBinding="{Binding Issues}" Width="150" />
+                                    <GridViewColumn x:Name="LibraryColumn" Header="Library" DisplayMemberBinding="{Binding Library}" Width="110" />
+                                    <GridViewColumn x:Name="ReviewColumn" Header="Review" DisplayMemberBinding="{Binding ReviewLabel}" Width="82" />
+                                </GridView>
+                            </ListView.View>
+                        </ListView>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="InspectorPanel" Grid.Column="1" Margin="6,0,0,0" Style="{StaticResource CheckPanel}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top" Background="{DynamicResource ReliquaryPlateBrush}"
+                                BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                <StackPanel Margin="9,7">
+                                    <TextBlock x:Name="SelectedName" Text="Artwork inspector" Style="{StaticResource CheckHeading}"
+                                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" />
+                                    <TextBlock x:Name="SelectedImportDate" Visibility="Collapsed" Margin="0,3,0,0" TextWrapping="Wrap"
+                                               Foreground="{DynamicResource TextBrushDarker}" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <WrapPanel DockPanel.Dock="Bottom" Margin="8,7,3,3">
+                            <Button x:Name="EditGame" Style="{StaticResource CheckButton}" Content="Edit Game" />
+                            <Button x:Name="OpenGame" Style="{StaticResource CheckButton}" Content="Open in Library" />
+                            <Button x:Name="CompareMetadata" Style="{StaticResource CheckButton}" Content="Compare Metadata" />
+                            <Button x:Name="StorageUninstall" Style="{StaticResource CheckButton}" Content="Uninstall…"
+                                    ToolTip="Ask Playnite to uninstall the selected game" Visibility="Collapsed" />
+                            <Button x:Name="QueueGame" Style="{StaticResource CheckButton}" Content="Queue Game" />
+                            <Button x:Name="ReviewGame" Style="{StaticResource CheckButton}" Content="Mark Reviewed" />
+                            <CheckBox x:Name="TagGame" Content="Also add Reviewed tag" Style="{StaticResource CheckToggle}"
+                                      VerticalAlignment="Center" Height="32"
+                                      Margin="0,0,6,4" ToolTip="Add the Reviewed tag to this game in Playnite when marking it reviewed" />
+                            <CheckBox x:Name="NoManualExpected" Content="No manual expected" Style="{StaticResource CheckToggle}"
+                                      VerticalAlignment="Center" Height="32" Margin="0,0,6,4" Visibility="Collapsed"
+                                      ToolTip="Exclude this game from the missing-manual list" />
+                        </WrapPanel>
+                        <Border x:Name="ManualFeedbackBar" DockPanel.Dock="Bottom" Visibility="Collapsed"
+                                Style="{StaticResource CheckBadge}" Margin="8,6,8,0">
+                            <TextBlock x:Name="ManualFeedback" Foreground="{DynamicResource ReliquaryBrassLightBrush}"
+                                       TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                        </Border>
+                        <WrapPanel x:Name="ArtworkSelectors" DockPanel.Dock="Top" Margin="8,7,3,4">
+                            <ComboBox x:Name="AssetType" Width="135" Style="{StaticResource CheckCombo}"
+                                      AutomationProperties.Name="Asset to inspect" />
+                            <ComboBox x:Name="PreviewMode" Width="178" Style="{StaticResource CheckCombo}"
+                                      AutomationProperties.Name="Artwork preview size" />
+                        </WrapPanel>
+                        <Border x:Name="ArtworkActions" DockPanel.Dock="Top" Style="{StaticResource CheckBadge}" Margin="8,0,8,7" Padding="6,6,1,2">
+                            <WrapPanel x:Name="AssetTools">
+                                <Button x:Name="FindAsset" Style="{StaticResource CheckButton}" Content="Find Missing" />
+                                <Button x:Name="ImportAsset" Style="{StaticResource CheckButton}" Content="Choose File" />
+                                <Button x:Name="PasteAsset" Style="{StaticResource CheckButton}" Content="Paste Image" IsEnabled="False"
+                                        ToolTip="Preview a clipboard image. Use Ctrl+V when focus is outside a text field." />
+                                <Button x:Name="CopyAiPrompt" Style="{StaticResource CheckButton}" Content="Copy AI Prompt"
+                                        ToolTip="Copy an image prompt for the selected missing artwork."
+                                        ToolTipService.ShowOnDisabled="True" />
+                                <Button x:Name="GenerateAsset" Style="{StaticResource CheckButton}" Content="Generate Local" />
+                                <ComboBox x:Name="MediaTemplate" Width="142" Style="{StaticResource CheckCombo}"
+                                          AutomationProperties.Name="Local artwork template" ToolTip="Local artwork template" />
+                                <Button x:Name="EditAsset" Style="{StaticResource CheckButton}" Content="Edit Artwork"
+                                        ToolTip="Crop, resize or frame the current local image" />
+                                <Button x:Name="UndoAssetEdit" Style="{StaticResource CheckButton}" Content="Undo Artwork Edit"
+                                        ToolTip="Restore the original image from the latest artwork edit in this Playnite session" />
+                            </WrapPanel>
+                        </Border>
+                        <Border x:Name="ProviderBar" DockPanel.Dock="Top" Style="{StaticResource CheckBadge}" Margin="8,0,8,7"
+                                Padding="6,6,1,2" Visibility="Collapsed">
+                            <WrapPanel>
+                                <ComboBox x:Name="MetadataSource" Width="232" Style="{StaticResource CheckCombo}"
+                                          AutomationProperties.Name="Installed Playnite metadata source" />
+                                <Button x:Name="SearchSource" Style="{StaticResource CheckButton}" Content="Search Source" />
+                                <Button x:Name="CloseSource" Style="{StaticResource CheckButton}" Content="Cancel" />
+                            </WrapPanel>
+                        </Border>
+                        <Border x:Name="CandidateBar" DockPanel.Dock="Bottom" Style="{StaticResource CheckBadge}" Margin="8,6,8,0"
+                                Padding="6,6,1,2" Visibility="Collapsed">
+                            <WrapPanel>
+                                <Button x:Name="ApplyAsset" Style="{StaticResource CheckButton}" Content="Apply to Game"
+                                        Background="{DynamicResource ReliquarySelectionBrush}" />
+                                <Button x:Name="DiscardAsset" Style="{StaticResource CheckButton}" Content="Discard Preview" />
+                            </WrapPanel>
+                        </Border>
+                        <TextBlock x:Name="AssetMessage" DockPanel.Dock="Top" Margin="9,0,9,5" TextWrapping="Wrap"
+                                   Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"
+                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                        <TextBlock x:Name="AssetSummary" DockPanel.Dock="Top" Margin="8,0,8,4" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextBrushDarker}" />
+                        <Border Margin="8,0,8,0" BorderThickness="1"
+                                BorderBrush="{DynamicResource ReliquaryRimBrush}" Background="{DynamicResource ReliquaryMeterWellBrush}" ClipToBounds="True">
+                            <Grid x:Name="PreviewHost">
+                                <ScrollViewer x:Name="ImageScroll" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled">
+                                    <Image x:Name="AssetImage" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" ClipToBounds="True"
+                                           AutomationProperties.Name="Selected game artwork" />
+                                </ScrollViewer>
+                                <TextBox x:Name="DescriptionText" IsReadOnly="True" TextWrapping="Wrap"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto" BorderThickness="0" Padding="8"
+                                         AutomationProperties.Name="Plain text game description" />
+                                <TextBox x:Name="DescriptionDraft" AcceptsReturn="True" TextWrapping="Wrap"
+                                         ScrollViewer.VerticalScrollBarVisibility="Auto" BorderThickness="0" Padding="8"
+                                         AutomationProperties.Name="Edit description preview" />
+                                <TextBlock x:Name="PreviewHint" Margin="10" TextWrapping="Wrap" TextAlignment="Center"
+                                           VerticalAlignment="Center" HorizontalAlignment="Center"
+                                           Foreground="{DynamicResource TextBrushDarker}" />
+                                <ScrollViewer x:Name="StorageInspector" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                                    <ScrollViewer.Resources>
+                                        <Style x:Key="StorageTile" TargetType="HeaderedContentControl">
+                                            <Setter Property="Margin" Value="2,0" />
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="HeaderedContentControl">
+                                                        <Border Style="{StaticResource CheckBadge}" Padding="4,7">
+                                                            <StackPanel>
+                                                                <TextBlock Text="{TemplateBinding Header}" TextAlignment="Center" TextWrapping="Wrap"
+                                                                           Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                                                                <ContentPresenter HorizontalAlignment="Center" TextElement.FontSize="16"
+                                                                                  TextElement.Foreground="{DynamicResource TextBrush}"
+                                                                                  TextElement.FontWeight="SemiBold" />
+                                                            </StackPanel>
+                                                        </Border>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </ScrollViewer.Resources>
+                                    <StackPanel Margin="8,6,8,8">
+                                        <UniformGrid Columns="3">
+                                            <HeaderedContentControl x:Name="StorageTotal" Header="Reported size" Style="{StaticResource StorageTile}" />
+                                            <HeaderedContentControl x:Name="StorageCount" Header="Games shown" Style="{StaticResource StorageTile}" />
+                                            <HeaderedContentControl x:Name="StorageUnknownCount" Header="Unknown sizes" Style="{StaticResource StorageTile}" />
+                                        </UniformGrid>
+                                        <TextBlock x:Name="StorageFeedback" Margin="0,4,0,0" TextWrapping="Wrap"
+                                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" AutomationProperties.LiveSetting="Polite">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <Trigger Property="Text" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </Trigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <TextBlock Text="Drive space" Style="{StaticResource CheckHeading}" Margin="0,9,0,3" />
+                                        <TextBlock Text="Game sizes use Playnite’s reported values. Drive capacity includes all files on the drive."
+                                                   TextWrapping="Wrap" Foreground="{DynamicResource TextBrushDarker}" Margin="0,0,0,7" />
+                                        <TextBlock x:Name="StorageEmpty" Text="No installed games or available local drives."
+                                                   TextWrapping="Wrap" Visibility="Collapsed" Foreground="{DynamicResource TextBrush}" />
+                                        <ItemsControl x:Name="StorageVolumes">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border Style="{StaticResource CheckBadge}" Margin="0,0,0,6" Padding="8,6">
+                                                        <StackPanel>
+                                                            <DockPanel Margin="0,0,0,4">
+                                                                <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelDrive}"
+                                                                      Fill="{DynamicResource ReliquaryBrassLightBrush}" Stretch="Uniform"
+                                                                      Width="15" Height="15" Margin="0,0,6,0" RenderOptions.EdgeMode="Aliased" />
+                                                                <TextBlock Text="{Binding Name}" FontFamily="{DynamicResource ReliquaryActionFont}"
+                                                                           Foreground="{DynamicResource ReliquaryBrassLightBrush}" TextWrapping="Wrap" />
+                                                            </DockPanel>
+                                                            <TextBlock Text="{Binding GameSizes}" TextWrapping="Wrap" Margin="0,0,0,3"
+                                                                       Foreground="{DynamicResource TextBrush}" />
+                                                            <TextBlock Text="{Binding CapacityText}" TextWrapping="Wrap"
+                                                                       Foreground="{DynamicResource TextBrushDarker}" />
+                                                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding UsedPercent, Mode=OneWay}"
+                                                                         Height="6" Margin="0,5,0,0" AutomationProperties.Name="Percent of drive space used"
+                                                                         Visibility="{Binding MeterVisibility}" />
+                                                        </StackPanel>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Grid>
+                        </Border>
+                    </DockPanel>
+                </Border>
+            </Grid>
+            <Border Grid.Row="4" Margin="0,7,0,0" Style="{StaticResource CheckBadge}" HorizontalAlignment="Left">
+                <StackPanel Orientation="Horizontal">
+                    <Path Data="{DynamicResource ReliquaryPixelLibrary}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,6,0"
+                          Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased" />
+                    <TextBlock x:Name="ScanStatus" FontFamily="{DynamicResource ReliquaryLabelFont}"
+                               AutomationProperties.LiveSetting="Polite" Foreground="{DynamicResource TextBrush}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Grid>

@@ -1,0 +1,419 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" UseLayoutRounding="True"
+      Background="{DynamicResource ReliquaryStoneBrush}">
+    <Grid.Resources>
+        <Style x:Key="StatisticsDatePicker" TargetType="DatePicker" BasedOn="{StaticResource {x:Type DatePicker}}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DatePicker">
+                        <Border x:Name="DatePlate" Background="{DynamicResource ReliquaryPlateBrush}"
+                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="2">
+                            <Grid x:Name="PART_Root">
+                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                <DockPanel Margin="8,0">
+                                    <Button x:Name="PART_Button" DockPanel.Dock="Right" Width="20"
+                                            ToolTip="Open calendar" AutomationProperties.Name="Open calendar">
+                                        <Button.Template>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border Background="Transparent">
+                                                    <Path x:Name="DateChevron" Data="M0,0 H8 L4,4 Z" Fill="{DynamicResource ReliquaryBrassLightBrush}"
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.EdgeMode="Aliased" />
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Button.Template>
+                                    </Button>
+                                    <DatePickerTextBox x:Name="PART_TextBox" Background="Transparent" BorderThickness="0"
+                                                       TextAlignment="Center" VerticalContentAlignment="Center"
+                                                       Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource ReliquaryBrassLightBrush}">
+                                        <DatePickerTextBox.Template>
+                                            <ControlTemplate TargetType="DatePickerTextBox">
+                                                <Grid Background="Transparent">
+                                                    <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"
+                                                                  HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Disabled" />
+                                                    <ContentControl x:Name="PART_Watermark" IsHitTestVisible="False"
+                                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                                    Foreground="{DynamicResource TextBrushDarker}" Visibility="Collapsed" />
+                                                </Grid>
+                                                <ControlTemplate.Triggers>
+                                                    <MultiTrigger>
+                                                        <MultiTrigger.Conditions>
+                                                            <Condition Property="Text" Value="" />
+                                                            <Condition Property="IsKeyboardFocused" Value="False" />
+                                                        </MultiTrigger.Conditions>
+                                                        <Setter TargetName="PART_Watermark" Property="Visibility" Value="Visible" />
+                                                    </MultiTrigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </DatePickerTextBox.Template>
+                                    </DatePickerTextBox>
+                                    <Popup x:Name="PART_Popup" Placement="Bottom" PlacementTarget="{Binding ElementName=DatePlate}"
+                                           StaysOpen="False" AllowsTransparency="True" />
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="DatePlate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter TargetName="DatePlate" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="DatePlate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="DatePlate" Property="Opacity" Value=".45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="StatisticsPageSelector" TargetType="RadioButton">
+            <Setter Property="Margin" Value="0,0,5,0" />
+            <Setter Property="MinHeight" Value="33" />
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Plate" Background="{DynamicResource ReliquaryPlateBrush}"
+                                BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}">
+                            <Grid>
+                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Plate" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                                <Setter TargetName="Plate" Property="BorderThickness" Value="1,1,1,2" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="StatisticsTile" TargetType="HeaderedContentControl">
+            <Setter Property="Margin" Value="4,0" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="HeaderedContentControl">
+                        <Border x:Name="CardFrame" BorderThickness="2"
+                                Background="{DynamicResource ReliquaryPlateBrush}"
+                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}">
+                            <Grid>
+                                <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                <Grid Margin="9,8,9,9" HorizontalAlignment="Center">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" SharedSizeGroup="StatisticsTileHeading" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <DockPanel HorizontalAlignment="Center" Margin="0,0,0,5">
+                                        <Path DockPanel.Dock="Left" Data="{TemplateBinding Tag}"
+                                              Style="{DynamicResource ReliquaryPanelIcon}" Width="16" Height="16" Margin="0,0,6,0" />
+                                        <TextBlock Text="{TemplateBinding Header}" TextWrapping="Wrap" VerticalAlignment="Center"
+                                                   FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="13"
+                                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                                    </DockPanel>
+                                    <Border Grid.Row="1" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                            BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" BorderThickness="1"
+                                            MinWidth="54" Padding="9,2" HorizontalAlignment="Center">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="StatisticsTileValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="StatisticsChartLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrushDarker}" />
+            <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        </Style>
+        <LinearGradientBrush x:Key="StatisticsPeakBar" StartPoint="0,0" EndPoint="0.25,1">
+            <GradientStop Color="#E4C17E" Offset="0" />
+            <GradientStop Color="#B6965B" Offset="0.17" />
+            <GradientStop Color="#957443" Offset="0.83" />
+            <GradientStop Color="#70522F" Offset="1" />
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="StatisticsStandardBar" StartPoint="0,0" EndPoint="0.25,1">
+            <GradientStop Color="#91ADC3" Offset="0" />
+            <GradientStop Color="#6386A2" Offset="0.17" />
+            <GradientStop Color="#4B6880" Offset="0.83" />
+            <GradientStop Color="#384D61" Offset="1" />
+        </LinearGradientBrush>
+        <SolidColorBrush x:Key="StatisticsBarLight" Color="#85FFF1D4" />
+        <SolidColorBrush x:Key="StatisticsBarShadow" Color="#640C1016" />
+    </Grid.Resources>
+    <ScrollViewer x:Name="StatisticsScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,31,0,0">
+        <Border Margin="10,0,10,10" Padding="10" Background="{DynamicResource ReliquaryWellBrush}"
+                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+            <StackPanel>
+                <ContentControl Content="Statistics" Tag="{DynamicResource ReliquaryPixelLedger}"
+                                Style="{DynamicResource ReliquarySectionBanner}" FontSize="24" Margin="0,0,0,10" />
+                <WrapPanel Margin="0,0,0,10">
+                    <RadioButton x:Name="ShowActivity" Content="Activity" IsChecked="True"
+                                  Style="{DynamicResource StatisticsPageSelector}" />
+                    <RadioButton x:Name="ShowOverview" Content="Library Overview"
+                                  Style="{DynamicResource StatisticsPageSelector}" />
+                    <RadioButton x:Name="ShowProgress" Content="Library Progress" Style="{DynamicResource StatisticsPageSelector}" />
+                    <RadioButton x:Name="ShowInstallHistory" Content="Install History" Style="{DynamicResource StatisticsPageSelector}" />
+                    <RadioButton x:Name="ShowCalendar" Content="Calendar" Style="{DynamicResource StatisticsPageSelector}" />
+                    <RadioButton x:Name="ShowHowLongToBeat" Content="HowLongToBeat" Style="{DynamicResource StatisticsPageSelector}" />
+                </WrapPanel>
+                <StackPanel x:Name="ActivityPane">
+                    <Grid Margin="0,0,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition x:Name="CoverageColumn" Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <WrapPanel VerticalAlignment="Center">
+                            <ComboBox x:Name="Period" Style="{DynamicResource ReliquaryBrassCombo}" Width="122" Height="35"
+                                      AutomationProperties.Name="Statistics period" Margin="0,0,8,6" />
+                            <DatePicker x:Name="AnchorDate" Width="155" Height="35" Margin="0,0,8,6"
+                                        AutomationProperties.Name="Statistics date" Style="{StaticResource StatisticsDatePicker}" />
+                            <Button x:Name="Today" Content="Today" Style="{DynamicResource ReliquaryBrassAction}"
+                                    Height="35" Margin="0,0,8,6" />
+                            <Button x:Name="CreateRecap" Content="Create Recap" Style="{DynamicResource ReliquaryBrassAction}"
+                                    Height="35" Margin="0,0,8,6" ToolTipService.ShowOnDisabled="True" />
+                            <Button x:Name="ImportHistory" Content="Import History" Style="{DynamicResource ReliquaryBrassAction}"
+                                    Height="35" Margin="0,0,8,6"
+                                    ToolTip="Preview sessions from a folder containing GameActivity JSON files." />
+                            <TextBlock x:Name="Range" Margin="1,0,6,6" VerticalAlignment="Center" TextWrapping="Wrap"
+                                       FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="13"
+                                       Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </WrapPanel>
+                        <Border x:Name="CoveragePlate" Grid.Column="1" HorizontalAlignment="Right"
+                                MaxWidth="385" BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                                Background="{DynamicResource ReliquaryPlateBrush}">
+                            <Grid>
+                                <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                <DockPanel Margin="10,5">
+                                    <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelLedger}"
+                                          Style="{DynamicResource ReliquaryPanelIcon}" Width="17" Height="17" Margin="0,0,8,0" />
+                                    <StackPanel>
+                                        <TextBlock x:Name="CoverageTitle" FontFamily="{DynamicResource ReliquaryActionFont}"
+                                                   FontSize="12" Foreground="{DynamicResource ReliquaryBrassLightBrush}" TextWrapping="Wrap" />
+                                        <TextBlock x:Name="Coverage" TextWrapping="Wrap" Foreground="{DynamicResource TextBrush}"
+                                                   AutomationProperties.LiveSetting="Polite" />
+                                    </StackPanel>
+                                </DockPanel>
+                            </Grid>
+                        </Border>
+                    </Grid>
+                    <TextBlock x:Name="ImportStatus" Foreground="{DynamicResource ReliquaryBrassLightBrush}" TextWrapping="Wrap"
+                               AutomationProperties.LiveSetting="Polite" />
+                    <UniformGrid Columns="3" Rows="1" Margin="-4,0,-4,10" Grid.IsSharedSizeScope="True">
+                        <HeaderedContentControl Header="Time played" Tag="{DynamicResource ReliquaryPixelHourglass}"
+                                                 Style="{StaticResource StatisticsTile}">
+                            <TextBlock x:Name="TimePlayed" Style="{StaticResource StatisticsTileValue}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="Games played" Tag="{DynamicResource ReliquaryPixelLibrary}"
+                                                 Style="{StaticResource StatisticsTile}">
+                            <TextBlock x:Name="GamesPlayed" Style="{StaticResource StatisticsTileValue}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="Sessions" Tag="{DynamicResource ReliquaryPixelActivity}"
+                                                 Style="{StaticResource StatisticsTile}">
+                            <TextBlock x:Name="SessionCount" Style="{StaticResource StatisticsTileValue}" />
+                        </HeaderedContentControl>
+                    </UniformGrid>
+                    <HeaderedContentControl Header="Daily playtime" Tag="{DynamicResource ReliquaryPixelActivity}"
+                                             Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,0,10">
+                        <StackPanel>
+                            <TextBlock x:Name="Peak" Margin="0,0,0,7" TextWrapping="Wrap" Style="{StaticResource StatisticsChartLabel}" />
+                            <ScrollViewer x:Name="ChartScroll" HorizontalScrollBarVisibility="Auto"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <StackPanel x:Name="ChartSurface">
+                                    <Border Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                            BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1">
+                                        <Grid>
+                                            <UniformGrid Rows="4" Columns="1" IsHitTestVisible="False">
+                                                <Border BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="0,0,0,1" Opacity="0.30" />
+                                                <Border BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="0,0,0,1" Opacity="0.30" />
+                                                <Border BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="0,0,0,1" Opacity="0.30" />
+                                                <Border />
+                                            </UniformGrid>
+                                            <UniformGrid x:Name="Chart" Height="122" Rows="1" />
+                                        </Grid>
+                                    </Border>
+                                    <DockPanel Margin="0,5,0,0">
+                                        <TextBlock x:Name="ChartLast" DockPanel.Dock="Right" Style="{StaticResource StatisticsChartLabel}" />
+                                        <TextBlock x:Name="ChartFirst" Style="{StaticResource StatisticsChartLabel}" />
+                                    </DockPanel>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </StackPanel>
+                    </HeaderedContentControl>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*" />
+                            <ColumnDefinition x:Name="RankingColumn" Width="2*" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <HeaderedContentControl x:Name="TimelinePanel" Header="Session timeline"
+                                                 Tag="{DynamicResource ReliquaryPixelHourglass}"
+                                                 Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,6,0">
+                            <StackPanel>
+                                <WrapPanel Margin="0,0,0,4">
+                                    <Button x:Name="ToggleExcludedSessions" Content="View excluded" MinHeight="32" Margin="0,0,5,4"
+                                            Style="{DynamicResource ReliquaryBrassAction}" />
+                                    <Button x:Name="UndoSessionExclusion" Content="Undo exclusion" MinHeight="32" Margin="0,0,5,4"
+                                            Style="{DynamicResource ReliquaryBrassAction}" Visibility="Collapsed" />
+                                </WrapPanel>
+                                <TextBlock x:Name="SessionChangeStatus" Visibility="Collapsed" Margin="0,0,0,6" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource ReliquaryBrassLightBrush}" AutomationProperties.LiveSetting="Polite" />
+                                <StackPanel x:Name="Timeline" />
+                                <WrapPanel x:Name="PageControls" Margin="0,7,0,0">
+                                    <Button x:Name="Newer" Content="Newer" Height="32" Margin="0,0,5,4"
+                                            Style="{DynamicResource ReliquaryBrassAction}" />
+                                    <Button x:Name="Older" Content="Older" Height="32" Margin="0,0,8,4"
+                                            Style="{DynamicResource ReliquaryBrassAction}" />
+                                    <TextBlock x:Name="TimelineCount" Foreground="{DynamicResource TextBrushDarker}"
+                                               VerticalAlignment="Center" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </HeaderedContentControl>
+                        <HeaderedContentControl x:Name="RankingPanel" Header="Playtime breakdown" Grid.Column="1"
+                                                 Tag="{DynamicResource ReliquaryPixelTrophy}"
+                                                 Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="6,0,0,0">
+                            <StackPanel>
+                                <ComboBox x:Name="Breakdown" Style="{DynamicResource ReliquaryBrassCombo}" Width="156" Height="33"
+                                          AutomationProperties.Name="Group playtime by" HorizontalAlignment="Left" Margin="0,0,0,6" />
+                                <TextBlock x:Name="BreakdownNote" TextWrapping="Wrap" Foreground="{DynamicResource TextBrushDarker}" />
+                                <StackPanel x:Name="Ranking" />
+                            </StackPanel>
+                        </HeaderedContentControl>
+                    </Grid>
+                </StackPanel>
+                <StackPanel x:Name="ProgressPane" Visibility="Collapsed">
+                    <WrapPanel Margin="0,0,0,4">
+                        <ComboBox x:Name="ProgressLibrary" Style="{DynamicResource ReliquaryBrassCombo}" Width="207" Height="35"
+                                  Margin="0,0,8,6" DisplayMemberPath="Name" AutomationProperties.Name="Progress library" />
+                        <ComboBox x:Name="ProgressRange" Style="{DynamicResource ReliquaryBrassCombo}" Width="150" Height="35"
+                                  Margin="0,0,8,6" AutomationProperties.Name="Progress date range" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,8,6">
+                            <TextBlock Text="Recorded date" VerticalAlignment="Center" Margin="1,0,7,0"
+                                       FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="12"
+                                       Foreground="{DynamicResource TextBrush}" />
+                            <ComboBox x:Name="ProgressDate" Style="{DynamicResource ReliquaryBrassCombo}" Width="140" Height="35"
+                                      DisplayMemberPath="DateLabel" AutomationProperties.Name="Inspect recorded date" />
+                        </StackPanel>
+                        <Border MinHeight="35" MaxWidth="340" Margin="0,0,8,6" Padding="9,5" BorderThickness="1"
+                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" Background="{DynamicResource ReliquaryPlateBrush}">
+                            <TextBlock x:Name="ProgressStatus" VerticalAlignment="Center" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextBrush}" AutomationProperties.LiveSetting="Polite" />
+                        </Border>
+                        <Button x:Name="ProgressHelp" Content="Chart help" Height="35" Margin="0,0,8,6"
+                                Style="{DynamicResource ReliquaryBrassAction}" />
+                    </WrapPanel>
+                    <Border x:Name="ProgressHelpPanel" Visibility="Collapsed" Margin="0,0,0,8" Padding="9,7" BorderThickness="1"
+                            HorizontalAlignment="Left" BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}"
+                            Background="{DynamicResource ReliquaryMeterWellBrush}">
+                        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource TextBrushDarker}"
+                                   Text="Backlog includes visible games outside the statuses selected in Completion tracking. Dashed lines mark gaps between recorded dates." />
+                    </Border>
+                    <UniformGrid x:Name="ProgressCharts" Columns="1" Margin="-4,0,-4,1" />
+                </StackPanel>
+                <StackPanel x:Name="InstallHistoryPane" Visibility="Collapsed">
+                    <WrapPanel Margin="0,0,0,3">
+                        <ComboBox x:Name="InstallRange" Style="{DynamicResource ReliquaryBrassCombo}" Width="155" Height="35"
+                                  Margin="0,0,8,6" AutomationProperties.Name="Install history date range" />
+                        <ComboBox x:Name="InstallKind" Style="{DynamicResource ReliquaryBrassCombo}" Width="155" Height="35"
+                                  Margin="0,0,8,6" AutomationProperties.Name="Install or uninstall events" />
+                        <Border Width="226" Height="35" Margin="0,0,8,6" BorderThickness="1"
+                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" Background="{DynamicResource ReliquaryMeterWellBrush}">
+                            <DockPanel Margin="8,0,5,0">
+                                <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelSearch}"
+                                      Style="{DynamicResource ReliquaryPanelIcon}" Width="16" Height="16" Margin="0,0,5,0" />
+                                <Grid>
+                                    <TextBox x:Name="InstallSearch" VerticalContentAlignment="Center" Padding="4,0" BorderThickness="0"
+                                             Background="Transparent" Foreground="{DynamicResource TextBrush}"
+                                             AutomationProperties.Name="Search install history by game title" />
+                                    <TextBlock Text="Search game titles" Margin="4,0,0,0" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource TextBrushDarker}" IsHitTestVisible="False">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding Text, ElementName=InstallSearch}" Value="" />
+                                                            <Condition Binding="{Binding IsKeyboardFocused, ElementName=InstallSearch}" Value="False" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </DockPanel>
+                        </Border>
+                        <TextBlock x:Name="InstallDateRange" Margin="1,0,0,6" VerticalAlignment="Center" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+                    </WrapPanel>
+                    <UniformGrid Columns="2" Rows="1" Margin="-4,0,-4,10" Grid.IsSharedSizeScope="True">
+                        <HeaderedContentControl Header="Installs" Tag="{DynamicResource ReliquaryPixelLaunchOptions}"
+                                                 Style="{StaticResource StatisticsTile}">
+                            <TextBlock x:Name="InstallTotal" Style="{StaticResource StatisticsTileValue}" />
+                        </HeaderedContentControl>
+                        <HeaderedContentControl Header="Uninstalls" Tag="{DynamicResource ReliquaryPixelClose}"
+                                                 Style="{StaticResource StatisticsTile}">
+                            <TextBlock x:Name="UninstallTotal" Style="{StaticResource StatisticsTileValue}" />
+                        </HeaderedContentControl>
+                    </UniformGrid>
+                    <HeaderedContentControl Header="Install timeline" Tag="{DynamicResource ReliquaryPixelActivity}"
+                                             Style="{DynamicResource ReliquaryPluginTabPanel}">
+                        <StackPanel>
+                            <TextBlock x:Name="InstallCoverage" Margin="0,0,0,8" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextBrushDarker}" />
+                            <TextBlock x:Name="InstallStatus" Margin="0,0,0,6" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextBrush}" AutomationProperties.LiveSetting="Polite" />
+                            <StackPanel x:Name="InstallRows" />
+                            <WrapPanel x:Name="InstallPaging" Margin="0,6,0,0">
+                                <Button x:Name="InstallNewer" Content="Newer" Height="32" Margin="0,0,7,4"
+                                        Style="{DynamicResource ReliquaryBrassAction}" />
+                                <Button x:Name="InstallOlder" Content="Older" Height="32" Margin="0,0,7,4"
+                                        Style="{DynamicResource ReliquaryBrassAction}" />
+                                <TextBlock x:Name="InstallPageRange" VerticalAlignment="Center" Margin="0,0,0,4"
+                                           Foreground="{DynamicResource TextBrushDarker}" AutomationProperties.LiveSetting="Polite" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </HeaderedContentControl>
+                </StackPanel>
+                <ContentControl x:Name="OverviewHost" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
+                <ContentControl x:Name="CalendarHost" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
+                <ContentControl x:Name="HowLongToBeatHost" HorizontalContentAlignment="Stretch" Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Grid>

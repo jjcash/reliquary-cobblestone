@@ -1,0 +1,207 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style TargetType="{x:Type TopPanelItem}">
+        <Setter Property="MinWidth" Value="35" />
+        <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True" />
+        <Setter Property="Margin" Value="8,0,0,0" />
+        <Setter Property="Background" Value="{DynamicResource ReliquaryPlateBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type TopPanelItem}">
+                    <Border x:Name="Border" BorderThickness="1" Background="{TemplateBinding Background}"
+                            CornerRadius="1" BorderBrush="{TemplateBinding BorderBrush}">
+                        <Grid>
+                            <Control x:Name="ToolbarTrim" Template="{DynamicResource ReliquaryActionTrim}"
+                                     Focusable="False" IsHitTestVisible="False" />
+                            <ContentPresenter x:Name="ReliquaryNativeIcon" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" />
+                            <Grid x:Name="ReliquaryPluginBadge" Visibility="Collapsed" Width="25" Height="25"
+                                  VerticalAlignment="Center" HorizontalAlignment="Center" IsHitTestVisible="False">
+                                <Grid.Tag>
+                                    <MultiBinding Converter="{StaticResource MathConverter}"
+                                                  ConverterParameter="ToLower(Concat(x, ' ', y, ' ', z, ' ', [3]))">
+                                        <Binding Path="Title" FallbackValue="" TargetNullValue="" />
+                                        <Binding Path="ToolTip" RelativeSource="{RelativeSource TemplatedParent}" FallbackValue="" TargetNullValue="" />
+                                        <Binding Path="ToolTip.Content" RelativeSource="{RelativeSource TemplatedParent}" FallbackValue="" TargetNullValue="" />
+                                        <Binding Path="Content.Source.UriSource.OriginalString" RelativeSource="{RelativeSource TemplatedParent}" FallbackValue="" TargetNullValue="" />
+                                    </MultiBinding>
+                                </Grid.Tag>
+                                <Path Data="M4,1 H21 V3 H23 V5 H24 V20 H23 V22 H21 V24 H4 V22 H2 V20 H1 V5 H2 V3 H4 Z"
+                                      Stroke="{DynamicResource ReliquaryRimBrush}" StrokeThickness="1"
+                                      Fill="{DynamicResource ReliquaryWellBrush}" RenderOptions.EdgeMode="Aliased" />
+                                <TextBlock x:Name="ReliquaryPluginInitial" Text="{Binding Title[0], FallbackValue='', TargetNullValue=''}"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                                           FontSize="12" FontFamily="{DynamicResource ReliquaryActionFont}"
+                                           Foreground="{TemplateBinding Foreground}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Visibility, ElementName=ReliquaryReplacementIcon}" Value="Visible">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <Path x:Name="ReliquaryReplacementIcon" Width="18" Height="18"
+                                      HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Stretch="Uniform" Fill="{TemplateBinding Foreground}" RenderOptions.EdgeMode="Aliased">
+                                    <Path.Style>
+                                        <Style TargetType="Path">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Title, FallbackValue='', TargetNullValue=''}" Value="">
+                                                    <Setter Property="Data" Value="{DynamicResource ReliquaryPixelAddon}" />
+                                                </DataTrigger>
+                                                <Trigger Property="Data" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Path.Style>
+                                </Path>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="ContentTemplate" Value="{x:Null}">
+                            <Setter TargetName="ReliquaryPluginBadge" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="ReliquaryNativeIcon" Property="Visibility" Value="Collapsed" />
+                        </Trigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'update') || Contains(x, 'refresh') || Contains(x, 'sync') || Contains(x, 'import')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelSync}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'search') || Contains(x, 'lookup')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelSearch}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'random') || Contains(x, 'shuffle') || Contains(x, 'dice')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelDice}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'audio') || Contains(x, 'sound') || Contains(x, 'music') || Contains(x, 'uniplaysong')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelMusic}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'activity') || Contains(x, 'stats') || Contains(x, 'statistic')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelStatistics}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'gallery') || Contains(x, 'screenshot') || Contains(x, 'screencap')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelGallery}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'howlongtobeat') || Contains(x, 'how long to beat') || Contains(x, 'time to beat')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelHourglass}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'metadata ai') || Contains(x, 'metadataai') || Contains(x, 'assistant') || Contains(x, 'theme extra') || Contains(x, 'themeextra') || Contains(x, 'generate')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelSpark}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'wiki') || Contains(x, 'web') || Contains(x, 'browser')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelGlobe}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'play') || Contains(x, 'trailer') || Contains(x, 'media')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelFilm}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'next') || Contains(x, 'skip')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelNext}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'steam')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelSteam}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'community') || Contains(x, 'friend') || Contains(x, 'game relation') || Contains(x, 'gamerelations') || Contains(x, 'multiplayer')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelParty}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'achievement') || Contains(x, 'successstory') || Contains(x, 'success story')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelTrophy}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'metadata utilities') || Contains(x, 'metadatautilities') || Contains(x, 'tag') || Contains(x, 'completion status')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelTag}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'aniki')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelAniki}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'igdb') || Contains(x, 'game database')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelChest}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'launchbox') || Contains(x, 'launch box')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelLaunchBox}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'rawg')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelRawg}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'romm')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelMonitor}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'newsviewer') || Contains(x, 'steam news')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelNews}" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Tag, ElementName=ReliquaryPluginBadge, Converter={StaticResource MathConverter},
+                                               ConverterParameter=&quot;Contains(x, 'opencritic') || Contains(x, 'open critic')&quot;}" Value="True">
+                            <Setter TargetName="ReliquaryReplacementIcon" Property="Data" Value="{DynamicResource ReliquaryPixelScroll}" />
+                        </DataTrigger>
+                        <Trigger Property="IsToggled" Value="True">
+                            <Setter TargetName="Border" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Border" Property="Opacity" Value="0.48" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <!-- Empty extension registrations have no command to invoke. Keep native controls and named indicators. -->
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding ContentTemplate, RelativeSource={RelativeSource Self}}" Value="{x:Null}" />
+                    <Condition Binding="{Binding PanelItem.Visible}" Value="True" />
+                    <Condition Binding="{Binding Title, FallbackValue='', TargetNullValue=''}" Value="" />
+                    <Condition Binding="{Binding PanelItem.Activated}" Value="{x:Null}" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Visibility" Value="Collapsed" />
+                <Setter Property="MinWidth" Value="0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="IsHitTestVisible" Value="False" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="TopPanelItem"><Grid /></ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </MultiDataTrigger>
+            <Trigger Property="IsToggled" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+            </Trigger>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,137 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" UseLayoutRounding="True">
+    <Grid.Resources>
+        <Style x:Key="EstimateFilter" TargetType="ComboBox" BasedOn="{StaticResource ReliquaryBrassCombo}">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Width" Value="155" />
+            <Setter Property="Margin" Value="0,0,7,6" />
+        </Style>
+        <Style x:Key="EstimateAction" TargetType="Button" BasedOn="{StaticResource ReliquaryBrassAction}">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Margin" Value="0,0,6,5" />
+        </Style>
+        <Style x:Key="EstimateText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style x:Key="EstimateRow" TargetType="ListViewItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Padding" Value="0,2" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="ResultRow" Background="Transparent" BorderThickness="2,0,0,0"
+                                BorderBrush="Transparent" Padding="{TemplateBinding Padding}">
+                            <GridViewRowPresenter Content="{TemplateBinding Content}"
+                                                  Columns="{Binding View.Columns, RelativeSource={RelativeSource AncestorType=ListView}}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ResultRow" Property="Background" Value="{DynamicResource HoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ResultRow" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                                <Setter TargetName="ResultRow" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                                <Setter TargetName="ResultRow" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    <StackPanel>
+        <WrapPanel Margin="0,0,0,4">
+            <DockPanel Margin="0,0,7,6">
+                <TextBlock Text="Search games" DockPanel.Dock="Left" Margin="0,0,6,0"
+                           FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="12" Style="{StaticResource EstimateText}" />
+                <TextBox x:Name="GameSearch" Width="165" Height="34" VerticalContentAlignment="Center"
+                         Background="{DynamicResource ReliquaryMeterWellBrush}" Foreground="{DynamicResource TextBrush}"
+                         BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                         AutomationProperties.Name="Search games by title" />
+            </DockPanel>
+            <ComboBox x:Name="LibraryFilter" Style="{StaticResource EstimateFilter}" AutomationProperties.Name="Filter by library" />
+            <ComboBox x:Name="PlatformFilter" Style="{StaticResource EstimateFilter}" AutomationProperties.Name="Filter by platform" />
+            <ComboBox x:Name="YearFilter" Width="110" Style="{StaticResource EstimateFilter}" AutomationProperties.Name="Filter by release year" />
+            <CheckBox x:Name="InstalledOnly" Content="Installed only" Style="{DynamicResource ReliquaryPixelCheckBox}" Margin="0,0,7,6" />
+            <CheckBox x:Name="UnplayedOnly" Content="Unplayed only" Style="{DynamicResource ReliquaryPixelCheckBox}" Margin="0,0,7,6" />
+        </WrapPanel>
+        <WrapPanel Margin="0,0,0,4">
+            <DockPanel>
+                <TextBlock Text="Compare with" DockPanel.Dock="Left" Margin="0,0,6,6"
+                           FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="12" Style="{StaticResource EstimateText}" />
+                <ComboBox x:Name="EstimateMode" Style="{StaticResource EstimateFilter}" AutomationProperties.Name="Comparison estimate type" />
+            </DockPanel>
+            <ComboBox x:Name="EstimateSort" Width="165" Style="{StaticResource EstimateFilter}" AutomationProperties.Name="Sort results" />
+            <Button x:Name="ImportEstimates" Content="Import Estimates" Style="{StaticResource EstimateAction}"
+                    ToolTip="Choose a JSON file created by HowLongToBeat’s Export JSON action." />
+            <Button x:Name="RefreshLibrary" Content="Refresh Library" Style="{StaticResource EstimateAction}"
+                    ToolTip="Read the latest Playnite playtime, tags, and library filters." />
+        </WrapPanel>
+        <TextBlock x:Name="SnapshotInfo" Margin="0,0,0,5" Style="{StaticResource EstimateText}"
+                   FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="12" />
+        <TextBlock x:Name="EstimateFeedback" Visibility="Collapsed" Margin="0,0,0,8"
+                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" TextWrapping="Wrap"
+                   AutomationProperties.LiveSetting="Polite" />
+        <HeaderedContentControl Header="Library estimates" Tag="{DynamicResource ReliquaryPixelLibrary}"
+                                 Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,0,9">
+            <StackPanel>
+                <TextBlock x:Name="EmptyResults" Style="{StaticResource EstimateText}" Margin="0,0,0,5" />
+                <ListView x:Name="EstimateTable" Background="{DynamicResource ReliquaryMeterWellBrush}" FontSize="13"
+                          BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" BorderThickness="1"
+                          ItemContainerStyle="{StaticResource EstimateRow}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                          AutomationProperties.Name="Library estimates">
+                    <ListView.View>
+                        <GridView AllowsColumnReorder="False">
+                            <GridViewColumn Header="Game" Width="218" DisplayMemberBinding="{Binding Name}" />
+                            <GridViewColumn Header="Playnite time" Width="104" DisplayMemberBinding="{Binding Played}" />
+                            <GridViewColumn Header="Main story" Width="96" DisplayMemberBinding="{Binding Main}" />
+                            <GridViewColumn Header="Main + extras" Width="105" DisplayMemberBinding="{Binding MainExtra}" />
+                            <GridViewColumn Header="Completionist" Width="111" DisplayMemberBinding="{Binding Completionist}" />
+                            <GridViewColumn Header="Solo" Width="68" DisplayMemberBinding="{Binding Solo}" />
+                            <GridViewColumn Header="Co-op" Width="69" DisplayMemberBinding="{Binding CoOp}" />
+                            <GridViewColumn Header="Versus" Width="70" DisplayMemberBinding="{Binding Versus}" />
+                            <GridViewColumn Header="Duration tag" Width="144" DisplayMemberBinding="{Binding DurationTag}" />
+                            <GridViewColumn Header="Library" Width="157" DisplayMemberBinding="{Binding Library}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <WrapPanel Margin="0,7,0,0">
+                    <Button x:Name="PreviousEstimates" Content="Previous" Style="{StaticResource EstimateAction}" />
+                    <Button x:Name="NextEstimates" Content="Next" Style="{StaticResource EstimateAction}" />
+                    <TextBlock x:Name="EstimateCount" Style="{StaticResource EstimateText}" Margin="2,0,4,5" />
+                </WrapPanel>
+            </StackPanel>
+        </HeaderedContentControl>
+        <Grid x:Name="EstimateCharts">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition />
+                <ColumnDefinition x:Name="EstimateChartColumn" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <HeaderedContentControl Header="Selected game" Tag="{DynamicResource ReliquaryPixelHourglass}"
+                                     Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="0,0,5,6">
+                <StackPanel>
+                    <DockPanel>
+                        <Button x:Name="ShowDetails" Content="Details" DockPanel.Dock="Right" Style="{StaticResource EstimateAction}" />
+                        <TextBlock x:Name="ComparedGame" FontSize="15" FontWeight="SemiBold" Style="{StaticResource EstimateText}" Margin="0,0,7,5" />
+                    </DockPanel>
+                    <StackPanel x:Name="ComparisonBars" />
+                    <TextBlock x:Name="ComparisonNote" Style="{StaticResource EstimateText}" Margin="0,3,0,1" />
+                </StackPanel>
+            </HeaderedContentControl>
+            <HeaderedContentControl x:Name="DurationPanel" Grid.Column="1" Header="Estimate distribution"
+                                     Tag="{DynamicResource ReliquaryPixelActivity}"
+                                     Style="{DynamicResource ReliquaryPluginTabPanel}" Margin="5,0,0,6">
+                <StackPanel>
+                    <TextBlock x:Name="DurationSummary" Style="{StaticResource EstimateText}" Margin="0,0,0,5" />
+                    <StackPanel x:Name="DurationBars" />
+                </StackPanel>
+            </HeaderedContentControl>
+        </Grid>
+    </StackPanel>
+</Grid>

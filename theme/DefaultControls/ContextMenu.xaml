@@ -1,0 +1,26 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ControlTemplate x:Key="ReliquaryContextMenuTemplate" TargetType="{x:Type ContextMenu}">
+        <Border x:Name="ReliquaryMenuFrame" Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                Grid.IsSharedSizeScope="True">
+            <Grid>
+                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                <ScrollViewer Margin="3" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle" />
+                </ScrollViewer>
+                <Image Source="{DynamicResource ReliquaryCornerRivet}" Width="7" Height="7"
+                       HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False" />
+                <Image Source="{DynamicResource ReliquaryCornerRivet}" Width="7" Height="7"
+                       HorizontalAlignment="Right" VerticalAlignment="Bottom" IsHitTestVisible="False" />
+            </Grid>
+        </Border>
+    </ControlTemplate>
+    <Style TargetType="{x:Type ContextMenu}">
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource PopupBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PopupBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template" Value="{DynamicResource ReliquaryContextMenuTemplate}" />
+    </Style>
+</ResourceDictionary>

@@ -1,0 +1,1934 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:pbeh="clr-namespace:Playnite.Behaviors;assembly=Playnite"
+                    mc:Ignorable="d">
+
+    <Style x:Key="ReliquaryFrame" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource ReliquaryStoneBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryPewterBrush}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+    </Style>
+    <sys:Double x:Key="ReliquaryEstimateZero">0</sys:Double>
+    <Style x:Key="ReliquaryProgressCardGlyph" TargetType="ContentControl">
+        <Setter Property="DockPanel.Dock" Value="Left" />
+        <Setter Property="Width" Value="17" />
+        <Setter Property="Height" Value="17" />
+        <Setter Property="Margin" Value="0,0,7,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Viewbox Stretch="Uniform">
+                        <Path Data="{TemplateBinding Content}" Fill="{DynamicResource ReliquaryTrophyGoldBrush}"
+                              RenderOptions.EdgeMode="Aliased" />
+                    </Viewbox>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryProgressCardTitle" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryLabelFont}" />
+        <Setter Property="FontSize" Value="19" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style x:Key="ReliquaryEstimateTrack" TargetType="Border">
+        <Setter Property="Height" Value="22" />
+        <Setter Property="Margin" Value="0,1,0,6" />
+        <Setter Property="Padding" Value="2,3" />
+        <Setter Property="Background" Value="{DynamicResource ReliquaryMeterWellBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="ClipToBounds" Value="True" />
+    </Style>
+    <Style x:Key="ReliquaryEstimateSegment" TargetType="ProgressBar">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Panel.ZIndex"
+                Value="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='0 - Min(x, 2147483646)', FallbackValue=0}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid x:Name="PART_Track">
+                        <Grid x:Name="PART_Indicator" HorizontalAlignment="Left"
+                              Background="{TemplateBinding Foreground}" ClipToBounds="True">
+                            <Border Background="{DynamicResource ReliquaryMeterEtchingBrush}" />
+                            <Border BorderBrush="#75FFE6BC" BorderThickness="1,1,0,0" />
+                            <Border BorderBrush="#830D1217" BorderThickness="0,0,1,2" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryEstimateMarker" TargetType="Slider">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="IsTabStop" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Track x:Name="PART_Track" Orientation="Horizontal">
+                        <Track.Thumb>
+                            <Thumb Width="11">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Grid RenderOptions.EdgeMode="Aliased">
+                                            <Path Data="M0,0 H11 V4 H9 V6 H7 V11 H9 V13 H11 V16 H0 V13 H2 V11 H4 V6 H2 V4 H0 Z"
+                                                  Fill="#211B15" Stretch="Fill" />
+                                            <Path Data="M0,0 H9 V3 H7 V5 H5 V10 H7 V12 H9 V14 H0 V12 H2 V10 H4 V5 H2 V3 H0 Z"
+                                                  Fill="#E0BF80" Stretch="Fill" Margin="1" />
+                                        </Grid>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Track.Thumb>
+                    </Track>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <DataTemplate x:Key="ReliquaryTrophyTile">
+        <Border x:Name="TrophyFrame" Width="51" Height="51" Margin="0,0,6,3" Padding="2"
+                BorderThickness="1" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                BorderBrush="{DynamicResource ReliquaryRimBrush}" ToolTip="{Binding DisplayName}"
+                SnapsToDevicePixels="True">
+            <Grid>
+                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" />
+                <Path Data="{DynamicResource ReliquaryPixelTrophy}" Stretch="Uniform" RenderOptions.EdgeMode="Aliased"
+                      Width="19" Height="19" Fill="{DynamicResource TextBrushDarker}" />
+                <Image x:Name="TrophyIcon" Stretch="UniformToFill" ClipToBounds="True"
+                       RenderOptions.BitmapScalingMode="HighQuality">
+                    <Image.Source>
+                        <PriorityBinding>
+                            <Binding Path="UnlockedIconDisplay" Converter="{PluginConverter Plugin=ReliquaryCobblestone, Converter=AchievementArtConverter}" />
+                            <Binding Path="Icon" />
+                        </PriorityBinding>
+                    </Image.Source>
+                </Image>
+                <Border BorderBrush="#A51C1712" BorderThickness="0,0,1,1" IsHitTestVisible="False" />
+                <Image Width="8" Height="8" HorizontalAlignment="Left" VerticalAlignment="Top"
+                       Source="{DynamicResource ReliquaryCornerRivet}" IsHitTestVisible="False" />
+                <Image Width="8" Height="8" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                       Source="{DynamicResource ReliquaryCornerRivet}" IsHitTestVisible="False" />
+            </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Unlocked}" Value="True">
+                <Setter TargetName="TrophyFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryTrophyGoldBrush}" />
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Unlocked}" Value="False">
+                <Setter TargetName="TrophyIcon" Property="Source">
+                    <Setter.Value>
+                        <PriorityBinding>
+                            <Binding Path="LockedIconDisplay" Converter="{PluginConverter Plugin=ReliquaryCobblestone, Converter=AchievementArtConverter}" />
+                            <Binding Path="LockedIconPath" />
+                        </PriorityBinding>
+                    </Setter.Value>
+                </Setter>
+                <Setter TargetName="TrophyIcon" Property="Opacity" Value="0.84" />
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Unlocked}" Value="False" />
+                    <Condition Binding="{Binding Hidden}" Value="True" />
+                </MultiDataTrigger.Conditions>
+                <Setter TargetName="TrophyIcon" Property="Source" Value="{x:Null}" />
+                <Setter TargetName="TrophyFrame" Property="ToolTip" Value="Hidden achievement" />
+            </MultiDataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+    <Style x:Key="ReliquaryRivet" TargetType="Image">
+        <Setter Property="Source" Value="{DynamicResource ReliquaryCornerRivet}" />
+        <Setter Property="Width" Value="12" />
+        <Setter Property="Height" Value="12" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+    </Style>
+    <Style x:Key="ReliquaryRivetedCorners" TargetType="Control">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="IsHitTestVisible" Value="False" />
+        <Setter Property="SnapsToDevicePixels" Value="True" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Control">
+                    <Grid>
+                        <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Right" VerticalAlignment="Top" />
+                        <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+                        <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquarySectionBanner" TargetType="ContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1"
+                            Background="{DynamicResource ReliquaryPlateBrush}" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <DockPanel HorizontalAlignment="Center" Margin="16,6">
+                                <Path x:Name="BannerIcon" DockPanel.Dock="Left" Data="{TemplateBinding Tag}"
+                                      Fill="{DynamicResource ReliquaryBrassLightBrush}" Width="22" Height="22"
+                                      Stretch="Uniform" RenderOptions.EdgeMode="Aliased"
+                                      VerticalAlignment="Center" Margin="0,0,8,0" IsHitTestVisible="False" />
+                                <TextBlock x:Name="BannerTitle" Text="{TemplateBinding Content}" FontFamily="{TemplateBinding FontFamily}"
+                                           FontSize="{TemplateBinding FontSize}" Foreground="{TemplateBinding Foreground}"
+                                           VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                            </DockPanel>
+                            <Control Style="{StaticResource ReliquaryRivetedCorners}" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryJournalSlot" TargetType="ContentControl">
+        <Style.Triggers>
+            <Trigger Property="Content" Value="{x:Null}">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </Trigger>
+            <DataTrigger Binding="{Binding Content.Visibility, RelativeSource={RelativeSource Self}}" Value="Collapsed">
+                <Setter Property="Visibility" Value="Collapsed" />
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ReliquaryPluginTabPanel" TargetType="HeaderedContentControl">
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HeaderedContentControl">
+                    <Border Background="{DynamicResource ReliquaryWellBrush}"
+                            BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1">
+                        <DockPanel>
+                            <ContentControl DockPanel.Dock="Top" Content="{TemplateBinding Header}" Tag="{TemplateBinding Tag}"
+                                            Style="{StaticResource ReliquarySectionBanner}" Margin="-1,-1,-1,0" />
+                            <Border DockPanel.Dock="Bottom" Margin="12,18,12,14" Padding="0,5,0,0" BorderThickness="0,1,0,0"
+                                    BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" IsHitTestVisible="False">
+                                <Path Data="M0,4 H14 V3 H17 V0 H19 V3 H22 V4 H36 V5 H22 V6 H19 V9 H17 V6 H14 V5 H0 Z"
+                                      Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased"
+                                      HorizontalAlignment="Center" />
+                            </Border>
+                            <ContentPresenter Margin="12,12,12,0" />
+                        </DockPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryPluginListHost" TargetType="ContentControl">
+        <Setter Property="MaxHeight"
+                Value="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer},
+                                Converter={StaticResource MathConverter},
+                                ConverterParameter='Min(820, Max(330, x - 78))', FallbackValue=520}" />
+    </Style>
+    <Style x:Key="ReliquaryMountedTabPage" TargetType="ContentPresenter">
+        <Setter Property="Content" Value="{Binding Tag.Content, RelativeSource={RelativeSource Self}}" />
+        <Setter Property="Visibility" Value="Collapsed" />
+        <Style.Triggers>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding Tag.IsSelected, RelativeSource={RelativeSource Self}}" Value="True" />
+                    <Condition Binding="{Binding Tag.Visibility, RelativeSource={RelativeSource Self}}" Value="Visible" />
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Visibility" Value="Visible" />
+            </MultiDataTrigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ReliquaryJournalRatingFrame" TargetType="ContentControl">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContentControl">
+                    <Border Background="{DynamicResource ReliquaryPlateBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="2">
+                        <Grid SnapsToDevicePixels="True">
+                            <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                            <ContentPresenter Margin="5,0" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryJournalRatingStar" TargetType="Button">
+        <Setter Property="FontFamily" Value="Segoe UI Symbol" />
+        <Setter Property="FontSize" Value="17" />
+        <Setter Property="Foreground" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Height" Value="30" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="Segment" Background="{TemplateBinding Background}" BorderBrush="Transparent" BorderThickness="1">
+                        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Segment" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Segment" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Segment" Property="Background" Value="{DynamicResource ReliquaryWellBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryJournalRatingScore" TargetType="Button" BasedOn="{StaticResource ReliquaryJournalRatingStar}">
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="MinWidth" Value="67" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+    </Style>
+
+    <DataTemplate x:Key="ReliquaryPlayCaption">
+        <DockPanel>
+            <Path Data="{DynamicResource ReliquaryPixelLaunchPlay}" Style="{DynamicResource ReliquaryPanelIcon}" Width="16" Height="16" Margin="0,0,6,0" IsHitTestVisible="False" />
+            <TextBlock Text="{Binding}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        </DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="ReliquaryInstallCaption">
+        <DockPanel>
+            <Path Data="{DynamicResource ReliquaryPixelInstall}" Style="{DynamicResource ReliquaryPanelIcon}" Width="16" Height="16" Margin="0,0,6,0" IsHitTestVisible="False" />
+            <TextBlock Text="{Binding}" Foreground="{DynamicResource TextBrush}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        </DockPanel>
+    </DataTemplate>
+    <DataTemplate x:Key="ReliquaryMoreCaption">
+        <DockPanel>
+            <Path Data="{DynamicResource ReliquaryGlyphMore}" Width="16" Height="16" Margin="0,0,6,0" Stroke="{DynamicResource GlyphBrush}" StrokeThickness="1.35" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stretch="Uniform" VerticalAlignment="Center" IsHitTestVisible="False" />
+            <TextBlock Text="{Binding}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+        </DockPanel>
+    </DataTemplate>
+    <Style x:Key="ReliquaryTab" TargetType="TabItem" BasedOn="{StaticResource {x:Type TabItem}}">
+        <Setter Property="Padding" Value="11,6,11,8" />
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryLabelFont}" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TabItem">
+                    <Border x:Name="TabPlate" Background="{DynamicResource ReliquaryPlateBrush}"
+                            BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1"
+                            Margin="0,0,3,2" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <Path Data="M0,0 H8 V1 H3 V3 H1 V6 H0 Z" Fill="{DynamicResource ReliquaryBrassLightBrush}"
+                                  HorizontalAlignment="Left" VerticalAlignment="Top" RenderOptions.EdgeMode="Aliased" IsHitTestVisible="False" />
+                            <Path Data="M8,0 H0 V1 H5 V3 H7 V6 H8 Z" Fill="{DynamicResource ReliquaryBrassLightBrush}"
+                                  HorizontalAlignment="Right" VerticalAlignment="Top" RenderOptions.EdgeMode="Aliased" IsHitTestVisible="False" />
+                            <Border x:Name="TabRail" Height="2" Margin="1,0,1,1" VerticalAlignment="Bottom"
+                                    Background="{DynamicResource ReliquaryBrassShadowBrush}" IsHitTestVisible="False" />
+                            <StackPanel Orientation="Horizontal" Margin="{TemplateBinding Padding}">
+                                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Width="15" Height="15" Margin="0,0,6,0"
+                                      Stretch="Uniform" Stroke="{DynamicResource GlyphBrush}" StrokeThickness="1.25"
+                                      StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      VerticalAlignment="Center">
+                                    <Path.Style>
+                                        <Style TargetType="Path">
+                                            <Style.Triggers>
+                                                <Trigger Property="Data" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Path.Style>
+                                </Path>
+                                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="TabPlate" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                            <Setter TargetName="TabPlate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            <Setter TargetName="TabRail" Property="Background" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="TabPlate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="TabPlate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ReliquaryMetadataHeading" TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+        <Setter Property="Foreground" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="VerticalAlignment" Value="Top" />
+        <Setter Property="Margin" Value="0,0,9,4" />
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="Padding" Value="7,3" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Label">
+                    <Border Background="{DynamicResource ReliquaryPlateBrush}" BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}"
+                            BorderThickness="2,0,0,1" SnapsToDevicePixels="True">
+                        <Grid>
+                            <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <DockPanel Margin="{TemplateBinding Padding}">
+                                <Path DockPanel.Dock="Left" Data="{TemplateBinding Tag}" Width="15" Height="15" Margin="0,0,6,0"
+                                      Stroke="{TemplateBinding Foreground}" StrokeThickness="1.25" StrokeLineJoin="Round"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stretch="Uniform" VerticalAlignment="Center" />
+                                <ContentPresenter ContentSource="Content" VerticalAlignment="Center" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ReliquaryStatLabel" TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryActionFont}" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}" />
+    </Style>
+    <Style x:Key="ReliquaryStatLink" TargetType="Button" BasedOn="{StaticResource PropertyItemButton}">
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style x:Key="ReliquaryStatCountButton" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontFamily" Value="{DynamicResource FontFamily}" />
+        <Setter Property="FontSize" Value="{DynamicResource FontSize}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="Transparent" Padding="4,0">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    <Style x:Key="ReliquaryStat" TargetType="HeaderedContentControl">
+        <Setter Property="Margin" Value="3" />
+        <Setter Property="Padding" Value="5,5" />
+        <Setter Property="MinHeight" Value="52" />
+        <Setter Property="Background" Value="{DynamicResource ReliquaryPlateBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource PanelSeparatorBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="HeaderedContentControl">
+                    <Border CornerRadius="3" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                            SnapsToDevicePixels="True">
+                        <Grid TextBlock.TextAlignment="Center">
+                            <Border CornerRadius="2" Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <Grid Margin="{TemplateBinding Padding}">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="20" />
+                                    <RowDefinition Height="Auto" MinHeight="18" />
+                                </Grid.RowDefinitions>
+                                <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <DockPanel>
+                                        <Path DockPanel.Dock="Left" Data="{TemplateBinding Tag}" Width="12" Height="12" Margin="0,0,4,0"
+                                              Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased" Stretch="Uniform"
+                                              VerticalAlignment="Center" IsHitTestVisible="False" />
+                                        <ContentPresenter ContentSource="Header" VerticalAlignment="Center" />
+                                    </DockPanel>
+                                </Viewbox>
+                                <ContentPresenter Grid.Row="1" Margin="0,1,0,0" HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center" />
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="ReliquaryScoreStars" TargetType="ProgressBar">
+        <Setter Property="Width" Value="80" />
+        <Setter Property="Height" Value="15" />
+        <Setter Property="Minimum" Value="0" />
+        <Setter Property="Maximum" Value="100" />
+        <Setter Property="Foreground" Value="{DynamicResource GlyphBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid IsHitTestVisible="False">
+                        <Border x:Name="PART_Track" />
+                        <Path Data="{DynamicResource ReliquaryRatingStars}"
+                              Stroke="{DynamicResource GlyphBrush}" StrokeThickness="0.8" Opacity="0.68" />
+                        <Grid x:Name="PART_Indicator" HorizontalAlignment="Left" ClipToBounds="True">
+                            <Path Width="{TemplateBinding Width}" HorizontalAlignment="Left"
+                                  Data="{DynamicResource ReliquaryRatingStars}" Fill="{TemplateBinding Foreground}" />
+                        </Grid>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="ReliquaryGameOverviewTemplate" TargetType="{x:Type Control}">
+        <Border Style="{DynamicResource ReliquaryFrame}" Margin="3">
+            <ScrollViewer x:Name="PART_ScrollViewHost" HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto" CanContentScroll="False" Style="{DynamicResource DetailsScrollViewer}">
+                <StackPanel>
+                    <Border x:Name="ReliquaryHeroFrame" Background="{DynamicResource ReliquaryWellBrush}"
+                            BorderBrush="{DynamicResource ReliquaryPewterBrush}" BorderThickness="2">
+                        <Grid x:Name="ReliquaryHeader" Height="246" ClipToBounds="True">
+                            <Image Source="{DynamicResource ReliquaryDefaultBackground}" Stretch="UniformToFill"
+                                   RenderOptions.BitmapScalingMode="NearestNeighbor" IsHitTestVisible="False" />
+                            <FadeImage x:Name="PART_ImageBackground" Stretch="UniformToFill" />
+                            <Border Background="{DynamicResource ReliquaryHeroShade}" IsHitTestVisible="False" />
+                            <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="30" Height="30"
+                                   HorizontalAlignment="Left" VerticalAlignment="Top" Margin="2"
+                                   Opacity="0.9" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+                                <Image.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1" /></Image.RenderTransform>
+                            </Image>
+                            <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="30" Height="30"
+                                   HorizontalAlignment="Right" VerticalAlignment="Top" Margin="2"
+                                   Opacity="0.9" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+                                <Image.RenderTransform><ScaleTransform ScaleX="-1" ScaleY="1" /></Image.RenderTransform>
+                            </Image>
+                            <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="30" Height="30"
+                                   HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="2"
+                                   Opacity="0.9" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+                                <Image.RenderTransform><ScaleTransform ScaleX="1" ScaleY="-1" /></Image.RenderTransform>
+                            </Image>
+                            <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="30" Height="30"
+                                   HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="2"
+                                   Opacity="0.9" IsHitTestVisible="False" RenderTransformOrigin="0.5,0.5">
+                                <Image.RenderTransform><ScaleTransform ScaleX="-1" ScaleY="-1" /></Image.RenderTransform>
+                            </Image>
+                            <StackPanel VerticalAlignment="Bottom" Margin="12,0,12,13">
+                                <ContentControl x:Name="ExtraMetadataLoader_LogoLoaderControl"
+                                                HorizontalAlignment="Left" MaxWidth="250" MaxHeight="65" />
+                                <DockPanel LastChildFill="True" Margin="0,5,0,0">
+                                    <Image Name="PART_ImageIcon" DockPanel.Dock="Left" MaxWidth="32" MaxHeight="32"
+                                           Margin="0,0,8,0" VerticalAlignment="Center" />
+                                    <TextBlock Name="PART_TextDisplayName" FontFamily="{DynamicResource ReliquaryTitleFont}"
+                                               FontSize="29" FontWeight="Bold" Foreground="{DynamicResource TextBrush}"
+                                               TextWrapping="Wrap" VerticalAlignment="Center" />
+                                </DockPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="ReliquaryActionStrip" Panel.ZIndex="10" SnapsToDevicePixels="True"
+                            Background="{DynamicResource ReliquaryWellBrush}"
+                            BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="0,1,0,1">
+                        <Border.RenderTransform>
+                            <TranslateTransform>
+                                <TranslateTransform.Y>
+                                    <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="z &gt; [3] + 40 ? Max(0, x - y) : 0" FallbackValue="0">
+                                        <Binding ElementName="PART_ScrollViewHost" Path="VerticalOffset" />
+                                        <Binding ElementName="ReliquaryHeroFrame" Path="ActualHeight" />
+                                        <Binding ElementName="PART_ScrollViewHost" Path="ViewportHeight" />
+                                        <Binding ElementName="ReliquaryActionStrip" Path="ActualHeight" />
+                                    </MultiBinding>
+                                </TranslateTransform.Y>
+                            </TranslateTransform>
+                        </Border.RenderTransform>
+                        <Grid x:Name="ReliquaryActionLayout">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Border Grid.ColumnSpan="2" Grid.RowSpan="2" Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <WrapPanel x:Name="ReliquaryActionButtons" Margin="6,5,2,2" Orientation="Horizontal">
+                                <ContentControl x:Name="ReliquaryCobblestone_DetailsHistory" Style="{StaticResource ReliquaryJournalSlot}" Margin="0,0,4,0" />
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Name="PART_ButtonPlayAction" Style="{DynamicResource ReliquaryPlayButton}"
+                                            ContentTemplate="{StaticResource ReliquaryPlayCaption}" Margin="0,0,6,3" />
+                                    <ContentControl x:Name="ReliquaryCobblestone_LaunchOptions" Style="{StaticResource ReliquaryJournalSlot}"
+                                                    Margin="-3,0,6,3" />
+                                </StackPanel>
+                                <Button Name="PART_ButtonContextAction" Style="{DynamicResource ReliquaryActionButton}"
+                                        ContentTemplate="{StaticResource ReliquaryInstallCaption}" Margin="0,0,6,3" />
+                                <ContentControl x:Name="ReliquaryCobblestone_JournalNote" Style="{StaticResource ReliquaryJournalSlot}" Margin="0,0,6,3" />
+                                <Button Name="PART_ButtonMoreActions" Style="{DynamicResource ReliquaryActionButton}"
+                                        ContentTemplate="{StaticResource ReliquaryMoreCaption}" Margin="0,0,6,3"
+                                        Content="{DynamicResource LOCMoreAction}" />
+                                <Button Name="PART_ButtonEditGame" Style="{DynamicResource ReliquaryBrassAction}" Width="42" Height="42" Margin="0,0,6,3"
+                                        ToolTip="{DynamicResource LOCEditGame}">
+                                    <Path Data="{DynamicResource ReliquaryPixelEdit}" Style="{DynamicResource ReliquaryPanelIcon}"
+                                          Width="20" Height="20" IsHitTestVisible="False" />
+                                </Button>
+                                <Button x:Name="ReliquaryFavorite" Style="{DynamicResource ReliquaryBrassAction}" Width="42" Height="42" Margin="0,0,6,3"
+                                        Command="{Binding DataContext.ToggleFavoritesCommand, RelativeSource={RelativeSource AncestorType=Library}}"
+                                        CommandParameter="{Binding Game.Game}"
+                                        ToolTip="{DynamicResource LOCFavoriteGame}"
+                                        AutomationProperties.Name="{Binding ToolTip, RelativeSource={RelativeSource Self}}">
+                                    <Path x:Name="ReliquaryFavoriteGlyph" Data="{DynamicResource ReliquaryPixelStar}"
+                                          Style="{DynamicResource ReliquaryPanelIcon}" Width="20" Height="20" IsHitTestVisible="False" />
+                                </Button>
+                                <ContentControl x:Name="ReliquaryHowLongToBeatButtonPlate" Width="42" Height="42" Margin="0,0,6,3"
+                                                Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                                                Visibility="{Binding ElementName=HowLongToBeat_PluginButton, Path=Content.Visibility, FallbackValue=Collapsed}">
+                                    <ContentControl x:Name="HowLongToBeat_PluginButton" Focusable="False"
+                                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                                        <ContentControl.Resources>
+                                            <Style TargetType="Button" BasedOn="{StaticResource ReliquaryBrassAction}">
+                                                <Setter Property="Width" Value="42" />
+                                                <Setter Property="Height" Value="42" />
+                                                <Setter Property="Background" Value="{DynamicResource ReliquaryPlateBrush}" />
+                                                <Setter Property="AutomationProperties.Name" Value="HowLongToBeat" />
+                                                <Setter Property="ToolTip" Value="HowLongToBeat" />
+                                                <Setter Property="ContentTemplate">
+                                                    <Setter.Value>
+                                                        <DataTemplate>
+                                                            <Path x:Name="HowLongToBeatHourglass" Data="{DynamicResource ReliquaryPixelHourglass}"
+                                                                  Style="{DynamicResource ReliquaryPanelIcon}" Width="20" Height="20"
+                                                                  IsHitTestVisible="False" />
+                                                        </DataTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                        </ContentControl.Resources>
+                                    </ContentControl>
+                                </ContentControl>
+                                <ContentControl x:Name="ReliquaryCobblestone_Journal" Style="{StaticResource ReliquaryJournalSlot}" />
+                            </WrapPanel>
+                            <ContentControl x:Name="ReliquaryCobblestone_JournalSession"
+                                            HorizontalAlignment="Right" VerticalAlignment="Center" MaxWidth="340">
+                                <ContentControl.Style>
+                                    <Style TargetType="ContentControl" BasedOn="{StaticResource ReliquaryJournalSlot}">
+                                        <Setter Property="Grid.Column" Value="1" />
+                                        <Setter Property="Margin" Value="7,5,8,5" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ActualWidth, ElementName=ReliquaryActionLayout,
+                                                Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 1260'}" Value="True">
+                                                <Setter Property="Grid.Column" Value="0" />
+                                                <Setter Property="Grid.Row" Value="1" />
+                                                <Setter Property="Grid.ColumnSpan" Value="2" />
+                                                <Setter Property="Margin" Value="7,0,8,5" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ContentControl.Style>
+                            </ContentControl>
+                        </Grid>
+                    </Border>
+
+                    <Border Background="{DynamicResource ReliquaryWellBrush}"
+                            BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1" Padding="8,5">
+                        <Grid x:Name="ReliquaryOverviewInfo" Grid.IsSharedSizeScope="True">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <Canvas x:Name="ReliquaryCrestRail" Grid.Column="1" ClipToBounds="True" IsHitTestVisible="False"
+                                    Width="{Binding ActualWidth, ElementName=ReliquaryOverviewInfo,
+                                        Converter={StaticResource MathConverter}, ConverterParameter='Min(420, x * 0.25)'}">
+                                <Canvas.Style>
+                                    <Style TargetType="Canvas">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ActualWidth, ElementName=ReliquaryOverviewInfo,
+                                                Converter={StaticResource MathConverter}, ConverterParameter='x &gt;= 1260'}" Value="True">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Canvas.Style>
+                                <Viewbox x:Name="ReliquaryOverviewCrest" Width="218" Height="88" Opacity=".19"
+                                         Canvas.Left="{Binding ActualWidth, ElementName=ReliquaryCrestRail,
+                                             Converter={StaticResource MathConverter}, ConverterParameter='(x - 218) / 2'}"
+                                         Canvas.Top="{Binding ActualHeight, ElementName=ReliquaryCrestRail,
+                                             Converter={StaticResource MathConverter}, ConverterParameter='(x - 88) / 2'}">
+                                    <Viewbox.Style>
+                                        <Style TargetType="Viewbox">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ActualHeight, ElementName=ReliquaryCrestRail,
+                                                    Converter={StaticResource MathConverter}, ConverterParameter='x &gt;= 94'}" Value="True">
+                                                    <Setter Property="Visibility" Value="Visible" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Viewbox.Style>
+                                    <StackPanel Width="254">
+                                        <Path Width="60" Height="58" Data="{DynamicResource ReliquaryDetailsEmblem}"
+                                              Stretch="Uniform" Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased" />
+                                        <TextBlock Text="Reliquary" FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="24"
+                                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" HorizontalAlignment="Center" />
+                                        <TextBlock Text="Cobblestone" FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="15"
+                                                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" HorizontalAlignment="Center" />
+                                    </StackPanel>
+                                </Viewbox>
+                            </Canvas>
+                            <StackPanel x:Name="ReliquaryStatsArea">
+                                <WrapPanel x:Name="ReliquaryStats" HorizontalAlignment="Left" Margin="0,0,0,3"
+                                           ItemWidth="{Binding ActualWidth, ElementName=ReliquaryStatsArea, Converter={StaticResource MathConverter},
+                                                               ConverterParameter='x &lt; 128 ? x : Min(142, Floor(x / Min(9, Floor(x / 128))))', FallbackValue=142}">
+                                    <HeaderedContentControl Style="{StaticResource ReliquaryStat}" Tag="{DynamicResource ReliquaryPixelCalendar}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_TextLastActivity}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Name="PART_ElemLastPlayed" Content="{DynamicResource LOCLastPlayed}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <TextBlock Name="PART_TextLastActivity" TextWrapping="Wrap" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource ReliquaryStat}" Tag="{DynamicResource ReliquaryPixelClock}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_TextPlayTime}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Name="PART_ElemPlayTime" Content="{DynamicResource LOCTimePlayed}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <TextBlock Name="PART_TextPlayTime" TextWrapping="Wrap" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource ReliquaryStat}" Tag="{DynamicResource ReliquaryPixelFlag}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_ButtonCompletionStatus}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Name="PART_ElemCompletionStatus" Content="{DynamicResource LOCCompletionStatus}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <Button Name="PART_ButtonCompletionStatus" Style="{StaticResource ReliquaryStatLink}" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource ReliquaryStat}" Tag="{DynamicResource ReliquaryPixelDrive}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_TextInstallSize}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Name="PART_ElemInstallSize" Content="{DynamicResource LOCInstallSizeLabel}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <TextBlock Name="PART_TextInstallSize" TextWrapping="Wrap" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource ReliquaryStat}" Tag="{DynamicResource ReliquaryPixelMonitor}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_ItemsPlatforms}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Name="PART_ElemPlatform" Content="{DynamicResource LOCPlatformTitle}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <ItemsControl Name="PART_ItemsPlatforms" HorizontalAlignment="Center" HorizontalContentAlignment="Center" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl Style="{StaticResource ReliquaryStat}" Tag="{DynamicResource ReliquaryPixelLibrary}"
+                                                            Visibility="{Binding Visibility, ElementName=PART_ButtonLibrary}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Name="PART_ElemLibrary" Content="{DynamicResource LOCGameProviderTitle}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <Button Name="PART_ButtonLibrary" Style="{StaticResource ReliquaryStatLink}" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl x:Name="ReliquaryPlayCountCard" Style="{StaticResource ReliquaryStat}"
+                                                            Tag="{DynamicResource ReliquaryPixelCount}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Content="Play Count" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <TextBlock x:Name="ReliquaryPlayCount" Text="{Binding Game.PlayCount, FallbackValue=0, StringFormat=N0}" />
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl x:Name="ReliquarySteamPlayers" Tag="{DynamicResource ReliquaryPixelSteam}">
+                                        <HeaderedContentControl.Style>
+                                            <Style TargetType="HeaderedContentControl" BasedOn="{StaticResource ReliquaryStat}">
+                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{PluginSettings Plugin=NewsViewer, Path=PlayersCountAvailable, FallbackValue=False}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountAvailable, FallbackValue=False}" Value="True">
+                                                        <Setter Property="Visibility" Value="Visible" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </HeaderedContentControl.Style>
+                                        <HeaderedContentControl.Header>
+                                            <Label Content="Steam Players" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <Grid>
+                                            <ContentControl x:Name="SteamPlayerCount_PlayerCountControl" HorizontalAlignment="Center"
+                                                            Visibility="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountAvailable, FallbackValue=Collapsed,
+                                                                                       Converter={StaticResource BooleanToVisibilityConverter}}">
+                                                <ContentControl.Resources>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource ReliquaryStatCountButton}" />
+                                                </ContentControl.Resources>
+                                            </ContentControl>
+                                            <ContentControl x:Name="NewsViewer_PlayersInGameViewerControl" HorizontalAlignment="Center">
+                                                <ContentControl.Resources>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource ReliquaryStatCountButton}" />
+                                                </ContentControl.Resources>
+                                                <ContentControl.Style>
+                                                    <Style TargetType="ContentControl">
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{PluginSettings Plugin=SteamPlayerCount, Path=PlayerCountAvailable, FallbackValue=False}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </ContentControl.Style>
+                                            </ContentControl>
+                                        </Grid>
+                                    </HeaderedContentControl>
+                                    <HeaderedContentControl x:Name="ReliquaryPersonalScore" Style="{StaticResource ReliquaryStat}"
+                                                            Tag="{DynamicResource ReliquaryPixelStar}"
+                                                            Visibility="{Binding UserScoreVisibility, FallbackValue=Collapsed}">
+                                        <HeaderedContentControl.Header>
+                                            <Label Content="{DynamicResource LOCUserScore}" Style="{StaticResource ReliquaryStatLabel}" />
+                                        </HeaderedContentControl.Header>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                            <TextBlock x:Name="ReliquaryPersonalScoreValue"
+                                                       Text="{Binding Game.UserScore, Mode=OneWay, StringFormat={}{0}/100}"
+                                                       Margin="0,0,5,0" VerticalAlignment="Center" />
+                                            <Viewbox Width="58" StretchDirection="DownOnly" VerticalAlignment="Center">
+                                                <ProgressBar x:Name="ReliquaryPersonalScoreStars" Style="{StaticResource ReliquaryScoreStars}"
+                                                             Value="{Binding Game.UserScore, Mode=OneWay, TargetNullValue=0}"
+                                                             AutomationProperties.Name="{DynamicResource LOCUserScore}" />
+                                            </Viewbox>
+                                        </StackPanel>
+                                    </HeaderedContentControl>
+                                </WrapPanel>
+                                <Grid Margin="5,6,5,1" Visibility="{Binding Visibility, ElementName=PART_ItemsFeatures}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ReliquaryChipLabels" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Name="PART_ElemFeatures" Style="{StaticResource ReliquaryMetadataHeading}"
+                                           Tag="{DynamicResource ReliquaryGlyphFeatures}" Content="{DynamicResource LOCFeaturesLabel}" />
+                                    <Border Visibility="Collapsed">
+                                        <ItemsControl Name="PART_ItemsFeatures" />
+                                    </Border>
+                                    <ItemsControl Grid.Column="1" x:Name="ReliquaryFeatures" ItemsSource="{Binding ItemsSource, ElementName=PART_ItemsFeatures}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Margin="0,0,5,4" Padding="6,3" ToolTip="{Binding Name}"
+                                                        Command="{Binding DataContext.SetFeatureFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Path Width="13" Height="13" Margin="0,0,6,0" Stretch="Uniform"
+                                                              Stroke="{DynamicResource GlyphBrush}" StrokeThickness="1.3"
+                                                              StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                              VerticalAlignment="Center">
+                                                            <Path.Style>
+                                                                <Style TargetType="Path">
+                                                                    <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphStatus}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Name, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'controller') || Contains(ToLower(x), 'gamepad')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphFeatures}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Name, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'single-player') || Contains(ToLower(x), 'single player')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphPlay}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Name, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'multiplayer') || Contains(ToLower(x), 'multi-player') || Contains(ToLower(x), 'co-op') || Contains(ToLower(x), 'cooperative') || Contains(ToLower(x), 'split screen')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphRelated}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Name, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'achievement') || Contains(ToLower(x), 'trophy')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphAchievement}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Name, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'cloud') || Contains(ToLower(x), 'save')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphStorage}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Path.Style>
+                                                        </Path>
+                                                        <TextBlock Text="{Binding Name}" MaxWidth="230" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                                <Grid x:Name="ReliquaryLinksSection" Margin="5,6,5,1">
+                                    <Grid.Style>
+                                        <Style TargetType="Grid">
+                                            <Setter Property="Visibility" Value="{Binding Visibility, ElementName=PART_ItemsLinks}" />
+                                            <Style.Triggers>
+                                                <MultiDataTrigger>
+                                                    <MultiDataTrigger.Conditions>
+                                                        <Condition Binding="{Binding HasItems, ElementName=ReliquarySteamMenu}" Value="False" />
+                                                        <Condition Binding="{Binding HasItems, ElementName=ReliquaryLinks}" Value="False" />
+                                                    </MultiDataTrigger.Conditions>
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                </MultiDataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Grid.Style>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ReliquaryChipLabels" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Label Name="PART_ElemLinks" Style="{StaticResource ReliquaryMetadataHeading}"
+                                           Tag="{DynamicResource ReliquaryGlyphLinks}" Content="{DynamicResource LOCLinksLabel}" />
+                                    <Border Visibility="Collapsed">
+                                        <ItemsControl Name="PART_ItemsLinks" />
+                                    </Border>
+                                    <DockPanel Grid.Column="1">
+                                        <Border DockPanel.Dock="Left" Margin="0,0,5,4" VerticalAlignment="Top"
+                                                Background="{DynamicResource ReliquaryPlateBrush}"
+                                                BorderBrush="{DynamicResource ReliquaryEdgeLight}" BorderThickness="1"
+                                                Visibility="{Binding HasItems, ElementName=ReliquarySteamMenu, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                        <Menu>
+                                            <MenuItem x:Name="ReliquarySteamMenu" Padding="7,3"
+                                                      Tag="{Binding OpenLinkCommand}" AutomationProperties.Name="Steam community links">
+                                                <MenuItem.ItemsSource>
+                                                    <PriorityBinding>
+                                                        <Binding Path="ItemsSource" ElementName="PART_ItemsLinks" ConverterParameter="Menu"
+                                                                 Converter="{PluginConverter Plugin=ReliquaryCobblestone, Converter=ReferenceLinksConverter}" />
+                                                        <Binding Path="ItemsSource" ElementName="PART_ItemsLinks" ConverterParameter="Menu"
+                                                                 Converter="{PluginConverter Plugin=ReliquaryCobblestone, Converter=SteamLinksConverter}" />
+                                                    </PriorityBinding>
+                                                </MenuItem.ItemsSource>
+                                                <MenuItem.Header>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Path Data="{DynamicResource ReliquaryGlyphSteam}" Width="14" Height="14" Margin="0,0,5,0"
+                                                              Stretch="Uniform" Stroke="{DynamicResource GlyphBrush}" StrokeThickness="1.25" />
+                                                        <TextBlock Text="Steam" FontFamily="{DynamicResource ReliquaryLabelFont}" FontWeight="Bold" />
+                                                        <Path Data="M 0,0 L 6,0 L 3,3 Z" Margin="7,1,0,0" VerticalAlignment="Center"
+                                                              Fill="{DynamicResource GlyphBrush}" />
+                                                    </StackPanel>
+                                                </MenuItem.Header>
+                                                <MenuItem.ItemContainerStyle>
+                                                    <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                                                        <Setter Property="Header" Value="{Binding Name}" />
+                                                        <Setter Property="ToolTip" Value="{Binding Url}" />
+                                                        <Setter Property="Command" Value="{Binding Tag, RelativeSource={RelativeSource AncestorType=MenuItem}}" />
+                                                        <Setter Property="CommandParameter" Value="{Binding}" />
+                                                    </Style>
+                                                </MenuItem.ItemContainerStyle>
+                                            </MenuItem>
+                                        </Menu>
+                                        </Border>
+                                    <ItemsControl x:Name="ReliquaryLinks" ClipToBounds="True">
+                                        <ItemsControl.ItemsSource>
+                                            <PriorityBinding>
+                                                <Binding Path="ItemsSource" ElementName="PART_ItemsLinks"
+                                                         Converter="{PluginConverter Plugin=ReliquaryCobblestone, Converter=ReferenceLinksConverter}" />
+                                                <Binding Path="ItemsSource" ElementName="PART_ItemsLinks"
+                                                         Converter="{PluginConverter Plugin=ReliquaryCobblestone, Converter=SteamLinksConverter}" />
+                                                <Binding Path="ItemsSource" ElementName="PART_ItemsLinks" />
+                                            </PriorityBinding>
+                                        </ItemsControl.ItemsSource>
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Margin="0,0,5,4" Padding="6,3" ToolTip="{Binding Url}"
+                                                        Command="{Binding DataContext.OpenLinkCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Path Width="14" Height="14" Margin="0,0,6,0" Stretch="Uniform"
+                                                              Stroke="{DynamicResource GlyphBrush}" StrokeThickness="1.25"
+                                                              StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                              VerticalAlignment="Center">
+                                                            <Path.Style>
+                                                                <Style TargetType="Path">
+                                                                    <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphWeb}" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Url, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'store.steampowered') || Contains(ToLower(x), 'steamcommunity') || Contains(ToLower(x), 'steampowered.com')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphSteam}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Url, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'wikipedia.org') || Contains(ToLower(x), 'pcgamingwiki') || Contains(ToLower(x), 'fandom.com') || Contains(ToLower(x), 'wiki.')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphWiki}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Url, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'moddb.com') || Contains(ToLower(x), 'nexusmods.com') || Contains(ToLower(x), 'mod.io') || Contains(ToLower(x), 'modding')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphMods}" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Url, FallbackValue='', Converter={StaticResource MathConverter}, ConverterParameter=&quot;Contains(ToLower(x), 'gog.com') || Contains(ToLower(x), 'epicgames.com') || Contains(ToLower(x), 'itch.io') || Contains(ToLower(x), 'microsoft.com/store')&quot;}" Value="True">
+                                                                            <Setter Property="Data" Value="{DynamicResource ReliquaryGlyphLibrary}" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Path.Style>
+                                                        </Path>
+                                                        <TextBlock Text="{Binding Name}" MaxWidth="180" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    </DockPanel>
+                                </Grid>
+                                <Grid x:Name="ReliquaryGenresSection" Margin="5,6,5,1"
+                                           Visibility="{Binding Visibility, ElementName=PART_ItemsGenres, FallbackValue=Collapsed}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" SharedSizeGroup="ReliquaryChipLabels" />
+                                        <ColumnDefinition />
+                                    </Grid.ColumnDefinitions>
+                                    <Label x:Name="ReliquaryGenreHeading" Style="{StaticResource ReliquaryMetadataHeading}"
+                                           Tag="{DynamicResource ReliquaryGlyphGenre}" Content="{DynamicResource LOCGenreLabel}" />
+                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding ItemsSource, ElementName=PART_ItemsGenres}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Margin="0,0,5,4" Padding="6,3" ToolTip="{Binding Name}"
+                                                        Command="{Binding DataContext.SetGenreFilterCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                                        CommandParameter="{Binding}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Path Data="{DynamicResource ReliquaryGlyphGenre}" Width="14" Height="14" Margin="0,0,6,0"
+                                                              Stroke="{DynamicResource GlyphBrush}" StrokeThickness="1.25" StrokeLineJoin="Round"
+                                                              Stretch="Uniform" VerticalAlignment="Center" />
+                                                        <TextBlock Text="{Binding Name}" MaxWidth="180" TextTrimming="CharacterEllipsis" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <TabControl Margin="0,7,0,0">
+                        <TabControl.Style>
+                            <Style TargetType="TabControl" BasedOn="{StaticResource {x:Type TabControl}}">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="TabControl">
+                                            <DockPanel KeyboardNavigation.TabNavigation="Local">
+                                                <TabPanel DockPanel.Dock="Top" IsItemsHost="True" KeyboardNavigation.TabIndex="0" />
+                                                <!-- Keep provider views mounted while selection changes so context and async loads survive. -->
+                                                <Grid KeyboardNavigation.TabNavigation="Local" KeyboardNavigation.TabIndex="1">
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[0], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[1], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[2], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[3], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[4], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[5], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[6], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                    <ContentPresenter Style="{StaticResource ReliquaryMountedTabPage}" Tag="{Binding Items[7], RelativeSource={RelativeSource TemplatedParent}}" />
+                                                </Grid>
+                                            </DockPanel>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedItem.Visibility, RelativeSource={RelativeSource Self}}" Value="Collapsed">
+                                        <Setter Property="SelectedIndex" Value="0" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TabControl.Style>
+                        <TabItem Header="{DynamicResource LOCGameDetails}" Tag="{DynamicResource ReliquaryGlyphLibrary}" Style="{StaticResource ReliquaryTab}">
+                            <Border Padding="12" Background="{DynamicResource ReliquaryWellBrush}"
+                                    BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1">
+                                <Grid x:Name="ReliquaryDetailsColumns"
+                                      Width="{Binding ActualWidth, ElementName=PART_ScrollViewHost,
+                                                      Converter={StaticResource MathConverter}, ConverterParameter='Max(0, x - 26)'}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <StackPanel x:Name="ReliquaryMetadata" Grid.Row="0" Grid.Column="0"
+                                                Width="{Binding Width, ElementName=ReliquaryDetailsColumns,
+                                                                Converter={StaticResource MathConverter},
+                                                                ConverterParameter='x &lt; 620 ? x : x &lt; 970 ? x * 0.36 : 350'}">
+                                        <StackPanel.Resources>
+                                            <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+                                                <Setter Property="Margin" Value="0,5,8,5" />
+                                                <Setter Property="VerticalAlignment" Value="Top" />
+                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+                                                <Setter Property="ContentTemplate">
+                                                    <Setter.Value>
+                                                        <DataTemplate>
+                                                            <DockPanel>
+                                                                <Path DockPanel.Dock="Left" Width="14" Height="14" Margin="0,0,6,0"
+                                                                      Data="{Binding Tag, RelativeSource={RelativeSource AncestorType=Label}}"
+                                                                      Stroke="{DynamicResource ReliquaryBrassLightBrush}" StrokeThickness="1.25" StrokeLineJoin="Round"
+                                                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                                                      Stretch="Uniform" VerticalAlignment="Center" />
+                                                                <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                                                            </DockPanel>
+                                                        </DataTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Style>
+                                            <Style TargetType="Button" BasedOn="{StaticResource PropertyItemButton}">
+                                                <Setter Property="Margin" Value="0,3,0,3" />
+                                            </Style>
+                                        </StackPanel.Resources>
+                                        <Border x:Name="ReliquaryCoverFrame" HorizontalAlignment="Center" Margin="0,0,0,12"
+                                                Padding="4" BorderThickness="2" Background="{DynamicResource ReliquaryPewterBrush}"
+                                                BorderBrush="{DynamicResource ReliquaryEdgeLight}">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Source, ElementName=PART_ImageCover}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Visibility, ElementName=PART_ImageCover}" Value="Collapsed">
+                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <Grid>
+                                                <Image Name="PART_ImageCover" HorizontalAlignment="Center"
+                                               MaxHeight="295" MaxWidth="200" Stretch="Uniform"
+                                               RenderOptions.BitmapScalingMode="Fant" />
+                                                <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="27" Height="27"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-3"
+                                                       RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+                                                    <Image.RenderTransform><ScaleTransform ScaleX="1" ScaleY="1" /></Image.RenderTransform>
+                                                </Image>
+                                                <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="27" Height="27"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-3"
+                                                       RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+                                                    <Image.RenderTransform><ScaleTransform ScaleX="-1" ScaleY="1" /></Image.RenderTransform>
+                                                </Image>
+                                                <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="27" Height="27"
+                                                       HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-3"
+                                                       RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+                                                    <Image.RenderTransform><ScaleTransform ScaleX="1" ScaleY="-1" /></Image.RenderTransform>
+                                                </Image>
+                                                <Image Source="{DynamicResource ReliquaryCornerOrnament}" Width="27" Height="27"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="-3"
+                                                       RenderTransformOrigin="0.5,0.5" IsHitTestVisible="False">
+                                                    <Image.RenderTransform><ScaleTransform ScaleX="-1" ScaleY="-1" /></Image.RenderTransform>
+                                                </Image>
+                                            </Grid>
+                                        </Border>
+                                        <Border x:Name="ReliquaryMetadataPanel" Margin="0,0,0,10"
+                                                BorderThickness="1" BorderBrush="{DynamicResource ReliquaryRimBrush}"
+                                                Background="{DynamicResource ReliquaryWellBrush}" SnapsToDevicePixels="True">
+                                            <Grid>
+                                                <Border Background="{DynamicResource ReliquarySlateGrainBrush}" Opacity="0.55" IsHitTestVisible="False" />
+                                                <StackPanel>
+                                                    <ContentControl Content="{DynamicResource LOCGameDetails}" Margin="-1,-1,-1,0"
+                                                                    Style="{StaticResource ReliquarySectionBanner}"
+                                                                    Tag="{DynamicResource ReliquaryPixelScroll}" />
+                                                    <GridEx x:Name="ReliquaryMetadataFields" Margin="12,8,12,10"
+                                                            ColumnCount="2" StarColumns="1"
+                                                            RowCount="22" AutoLayoutColumns="2">
+                                                        <Grid.Resources>
+                                                            <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                <Setter Property="Margin" Value="0,5,0,5" />
+                                                            </Style>
+                                                        </Grid.Resources>
+
+                                                        <Label Name="PART_ElemAdded" Tag="{DynamicResource ReliquaryGlyphDate}" Content="{DynamicResource LOCDateAddedLabel}" />
+                                                        <TextBlock Name="PART_TextAdded" VerticalAlignment="Top" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemRecentActivity" Tag="{DynamicResource ReliquaryGlyphTime}" Content="{DynamicResource LOCRecentActivityLabel}" />
+                                                        <TextBlock Name="PART_TextRecentActivity" VerticalAlignment="Top" TextWrapping="Wrap" />
+
+                                                        <Label Name="PART_ElemInstallDirectory" Tag="{DynamicResource ReliquaryGlyphFolder}" Content="{DynamicResource LOCGameInstallDirTitle}" />
+                                                        <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemGenres" Tag="{DynamicResource ReliquaryGlyphGenre}" Content="{DynamicResource LOCGenreLabel}" />
+                                                        <ItemsControl Name="PART_ItemsGenres"  />
+
+                                                        <Label Name="PART_ElemDevelopers" Tag="{DynamicResource ReliquaryGlyphDeveloper}" Content="{DynamicResource LOCDeveloperLabel}" />
+                                                        <ItemsControl Name="PART_ItemsDevelopers" />
+
+                                                        <Label Name="PART_ElemPublishers" Tag="{DynamicResource ReliquaryGlyphPublisher}" Content="{DynamicResource LOCPublisherLabel}" />
+                                                        <ItemsControl Name="PART_ItemsPublishers" />
+
+                                                        <Label Name="PART_ElemReleaseDate" Tag="{DynamicResource ReliquaryGlyphDate}" Content="{DynamicResource LOCGameReleaseDateTitle}" />
+                                                        <Button Name="PART_ButtonReleaseDate" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemCategories" Tag="{DynamicResource ReliquaryGlyphFolder}" Content="{DynamicResource LOCGameCategoriesTitle}" />
+                                                        <ItemsControl Name="PART_ItemsCategories" />
+
+                                                        <Label Name="PART_ElemTags" Tag="{DynamicResource ReliquaryGlyphTag}" Content="{DynamicResource LOCTagsLabel}" />
+                                                        <ItemsControl Name="PART_ItemsTags" Tag="ReliquaryMetadataTagList">
+                                                            <ItemsControl.ItemsPanel>
+                                                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                                            </ItemsControl.ItemsPanel>
+                                                        </ItemsControl>
+
+                                                        <Label Name="PART_ElemAgeRating" Tag="{DynamicResource ReliquaryGlyphAgeRating}" Content="{DynamicResource LOCAgeRatingLabel}" />
+                                                        <ItemsControl Name="PART_ItemsAgeRatings" />
+
+                                                        <Label Name="PART_ElemSeries" Tag="{DynamicResource ReliquaryGlyphSeries}" Content="{DynamicResource LOCSeriesLabel}" />
+                                                        <ItemsControl Name="PART_ItemsSeries" />
+
+                                                        <Label Name="PART_ElemSource" Tag="{DynamicResource ReliquaryGlyphLibrary}" Content="{DynamicResource LOCSourceLabel}" />
+                                                        <Button Name="PART_ButtonSource" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemRegion" Tag="{DynamicResource ReliquaryGlyphWeb}" Content="{DynamicResource LOCRegionLabel}" />
+                                                        <ItemsControl Name="PART_ItemsRegions" />
+
+                                                        <Label Name="PART_ElemVersion" Tag="{DynamicResource ReliquaryGlyphVersion}" Content="{DynamicResource LOCVersionLabel}" />
+                                                        <Button Name="PART_ButtonVersion" VerticalAlignment="Center" />
+
+                                                        <Label Name="PART_ElemCommunityScore" Tag="{DynamicResource ReliquaryGlyphRelated}" Content="{DynamicResource LOCCommunityScore}" />
+                                                        <TextBlock Name="PART_TextCommunityScore" VerticalAlignment="Center"
+                                                                    Style="{DynamicResource TextBlockGameScore}" />
+
+                                                        <Label Name="PART_ElemCriticScore" Tag="{DynamicResource ReliquaryGlyphQuill}" Content="{DynamicResource LOCCriticScore}" />
+                                                        <TextBlock Name="PART_TextCriticScore" VerticalAlignment="Center"
+                                                                    Style="{DynamicResource TextBlockGameScore}" />
+
+                                                        <Label Name="PART_ElemUserScore" Tag="{DynamicResource ReliquaryGlyphStar}" Content="{DynamicResource LOCUserScore}" />
+                                                        <TextBlock Name="PART_TextUserScore" VerticalAlignment="Center"
+                                                                    Style="{DynamicResource TextBlockGameScore}" />
+                                                    </GridEx>
+                                                </StackPanel>
+                                                <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+                                                <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+                                    <StackPanel x:Name="ReliquaryReading" ClipToBounds="True"
+                                                Width="{Binding Width, ElementName=ReliquaryDetailsColumns,
+                                                                Converter={StaticResource MathConverter},
+                                                                ConverterParameter='x &lt; 620 ? x : x &lt; 970 ? x * 0.64 - 18 : x - 368'}"
+                                                Grid.Row="{Binding Width, ElementName=ReliquaryDetailsColumns,
+                                                                   Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 620 ? 1 : 0'}"
+                                                Grid.Column="{Binding Width, ElementName=ReliquaryDetailsColumns,
+                                                                      Converter={StaticResource MathConverter}, ConverterParameter='x &lt; 620 ? 0 : 1'}">
+                                        <StackPanel.Style>
+                                            <Style TargetType="StackPanel">
+                                                <Setter Property="Margin" Value="18,0,0,0" />
+                                                <Style.Triggers>
+                                                    <Trigger Property="Grid.Row" Value="1">
+                                                        <Setter Property="Margin" Value="0,12,0,0" />
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </StackPanel.Style>
+                                        <DockPanel x:Name="ReliquaryProgressCards" LastChildFill="True"
+                                                   Width="{Binding Width, ElementName=ReliquaryReading}">
+                                            <Border x:Name="ReliquaryHowLongToBeat" BorderThickness="1"
+                                                    BorderBrush="{DynamicResource ReliquaryEdgeLight}"
+                                                    Background="{DynamicResource ReliquaryPlateBrush}">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Setter Property="Margin" Value="0,0,0,12" />
+                                                        <Setter Property="DockPanel.Dock" Value="Top" />
+                                                        <Style.Triggers>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=HasData, FallbackValue=False}" Value="True" />
+                                                                    <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=HasDataEmpty, FallbackValue=False}" Value="False" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </MultiDataTrigger>
+                                                            <MultiDataTrigger>
+                                                                <MultiDataTrigger.Conditions>
+                                                                    <Condition Binding="{Binding Width, ElementName=ReliquaryProgressCards, Converter={StaticResource MathConverter}, ConverterParameter='x &gt;= 510'}" Value="True" />
+                                                                    <Condition Binding="{Binding Visibility, ElementName=ReliquaryAchievementPreview}" Value="Visible" />
+                                                                </MultiDataTrigger.Conditions>
+                                                                <Setter Property="DockPanel.Dock" Value="Left" />
+                                                                <Setter Property="Width" Value="{Binding Width, ElementName=ReliquaryProgressCards, Converter={StaticResource MathConverter}, ConverterParameter='Max(0, (x - 12) / 2)'}" />
+                                                                <Setter Property="Margin" Value="0,0,12,12" />
+                                                            </MultiDataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <Grid>
+                                                    <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                                    <StackPanel Margin="13,10">
+                                                        <DockPanel Margin="0,0,0,6" MinHeight="28">
+                                                            <ContentControl x:Name="ReliquaryHowLongToBeatGlyph"
+                                                                            Content="{DynamicResource ReliquaryPixelHourglass}"
+                                                                            Style="{StaticResource ReliquaryProgressCardGlyph}" />
+                                                            <TextBlock Text="HowLongToBeat" Style="{StaticResource ReliquaryProgressCardTitle}" />
+                                                        </DockPanel>
+                                                        <Border x:Name="ReliquaryStoryTrack">
+                                                            <Border.Tag>
+                                                                <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="Max(x, Max(y, z))" FallbackValue="{StaticResource ReliquaryEstimateZero}">
+                                                                    <Binding Path="Tag" ElementName="ReliquaryStoryTrackStory" FallbackValue="{StaticResource ReliquaryEstimateZero}" />
+                                                                    <Binding Path="Tag" ElementName="ReliquaryStoryTrackExtras" FallbackValue="{StaticResource ReliquaryEstimateZero}" />
+                                                                    <Binding Path="Tag" ElementName="ReliquaryStoryTrackCompletion" FallbackValue="{StaticResource ReliquaryEstimateZero}" />
+                                                                </MultiBinding>
+                                                            </Border.Tag>
+                                                            <Border.Style>
+                                                                <Style TargetType="Border" BasedOn="{StaticResource ReliquaryEstimateTrack}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="11" />
+                                                                    <ColumnDefinition />
+                                                                    <ColumnDefinition Width="11" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Image Source="{DynamicResource ReliquaryCornerRivet}" Width="10" Height="10" />
+                                                                <Image Grid.Column="2" Source="{DynamicResource ReliquaryCornerRivet}" Width="10" Height="10" />
+                                                                <Grid Grid.Column="1" ClipToBounds="True">
+                                                                    <Border Background="{DynamicResource ReliquaryMeterEtchingBrush}" />
+                                                                    <ProgressBar x:Name="ReliquaryStoryTrackCompletion" Foreground="{DynamicResource ReliquaryEstimateCompletionBrush}"
+                                                                                 Maximum="{Binding Tag, ElementName=ReliquaryStoryTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                                 Value="{Binding Tag, Mode=OneWay, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}">
+                                                                        <ProgressBar.Style>
+                                                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ReliquaryEstimateSegment}">
+                                                                                <Setter Property="Tag" Value="{StaticResource ReliquaryEstimateZero}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowCompletionistTime, FallbackValue=False}" Value="True">
+                                                                                        <Setter Property="Tag" Value="{PluginSettings Plugin=HowLongToBeat, Path=Completionist, FallbackValue={StaticResource ReliquaryEstimateZero}}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ProgressBar.Style>
+                                                                    </ProgressBar>
+                                                                    <ProgressBar x:Name="ReliquaryStoryTrackExtras" Foreground="{DynamicResource ReliquaryEstimateExtrasBrush}"
+                                                                                 Maximum="{Binding Tag, ElementName=ReliquaryStoryTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                                 Value="{Binding Tag, Mode=OneWay, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}">
+                                                                        <ProgressBar.Style>
+                                                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ReliquaryEstimateSegment}">
+                                                                                <Setter Property="Tag" Value="{StaticResource ReliquaryEstimateZero}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowExtraTime, FallbackValue=False}" Value="True">
+                                                                                        <Setter Property="Tag" Value="{PluginSettings Plugin=HowLongToBeat, Path=MainExtra, FallbackValue={StaticResource ReliquaryEstimateZero}}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ProgressBar.Style>
+                                                                    </ProgressBar>
+                                                                    <ProgressBar x:Name="ReliquaryStoryTrackStory" Foreground="{DynamicResource ReliquaryEstimateStoryBrush}"
+                                                                                 Maximum="{Binding Tag, ElementName=ReliquaryStoryTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                                 Value="{Binding Tag, Mode=OneWay, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}">
+                                                                        <ProgressBar.Style>
+                                                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ReliquaryEstimateSegment}">
+                                                                                <Setter Property="Tag" Value="{StaticResource ReliquaryEstimateZero}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowMainTime, FallbackValue=False}" Value="True">
+                                                                                        <Setter Property="Tag" Value="{PluginSettings Plugin=HowLongToBeat, Path=MainStory, FallbackValue={StaticResource ReliquaryEstimateZero}}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ProgressBar.Style>
+                                                                    </ProgressBar>
+                                                                    <Slider Style="{StaticResource ReliquaryEstimateMarker}"
+                                                                            Maximum="{Binding Tag, ElementName=ReliquaryStoryTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                            Value="{Binding Game.Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}" />
+                                                                </Grid>
+                                                            </Grid>
+                                                        </Border>
+                                                        <Border x:Name="ReliquaryMultiplayerTrack">
+                                                            <Border.Tag>
+                                                                <MultiBinding Converter="{StaticResource MathConverter}" ConverterParameter="Max(x, Max(y, z))" FallbackValue="{StaticResource ReliquaryEstimateZero}">
+                                                                    <Binding Path="Tag" ElementName="ReliquaryMultiplayerTrackStory" FallbackValue="{StaticResource ReliquaryEstimateZero}" />
+                                                                    <Binding Path="Tag" ElementName="ReliquaryMultiplayerTrackExtras" FallbackValue="{StaticResource ReliquaryEstimateZero}" />
+                                                                    <Binding Path="Tag" ElementName="ReliquaryMultiplayerTrackCompletion" FallbackValue="{StaticResource ReliquaryEstimateZero}" />
+                                                                </MultiBinding>
+                                                            </Border.Tag>
+                                                            <Border.Style>
+                                                                <Style TargetType="Border" BasedOn="{StaticResource ReliquaryEstimateTrack}">
+                                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Visible" />
+                                                                        </DataTrigger>
+                                                                        <DataTrigger Binding="{Binding Visibility, ElementName=ReliquaryStoryTrack}" Value="Visible">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </Border.Style>
+                                                            <Grid>
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="11" />
+                                                                    <ColumnDefinition />
+                                                                    <ColumnDefinition Width="11" />
+                                                                </Grid.ColumnDefinitions>
+                                                                <Image Source="{DynamicResource ReliquaryCornerRivet}" Width="10" Height="10" />
+                                                                <Image Grid.Column="2" Source="{DynamicResource ReliquaryCornerRivet}" Width="10" Height="10" />
+                                                                <Grid Grid.Column="1" ClipToBounds="True">
+                                                                    <Border Background="{DynamicResource ReliquaryMeterEtchingBrush}" />
+                                                                    <ProgressBar x:Name="ReliquaryMultiplayerTrackCompletion" Foreground="{DynamicResource ReliquaryEstimateCompletionBrush}"
+                                                                                 Maximum="{Binding Tag, ElementName=ReliquaryMultiplayerTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                                 Value="{Binding Tag, Mode=OneWay, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}">
+                                                                        <ProgressBar.Style>
+                                                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ReliquaryEstimateSegment}">
+                                                                                <Setter Property="Tag" Value="{StaticResource ReliquaryEstimateZero}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowVsTime, FallbackValue=False}" Value="True">
+                                                                                        <Setter Property="Tag" Value="{PluginSettings Plugin=HowLongToBeat, Path=Vs, FallbackValue={StaticResource ReliquaryEstimateZero}}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ProgressBar.Style>
+                                                                    </ProgressBar>
+                                                                    <ProgressBar x:Name="ReliquaryMultiplayerTrackExtras" Foreground="{DynamicResource ReliquaryEstimateExtrasBrush}"
+                                                                                 Maximum="{Binding Tag, ElementName=ReliquaryMultiplayerTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                                 Value="{Binding Tag, Mode=OneWay, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}">
+                                                                        <ProgressBar.Style>
+                                                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ReliquaryEstimateSegment}">
+                                                                                <Setter Property="Tag" Value="{StaticResource ReliquaryEstimateZero}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowCoOpTime, FallbackValue=False}" Value="True">
+                                                                                        <Setter Property="Tag" Value="{PluginSettings Plugin=HowLongToBeat, Path=CoOp, FallbackValue={StaticResource ReliquaryEstimateZero}}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ProgressBar.Style>
+                                                                    </ProgressBar>
+                                                                    <ProgressBar x:Name="ReliquaryMultiplayerTrackStory" Foreground="{DynamicResource ReliquaryEstimateStoryBrush}"
+                                                                                 Maximum="{Binding Tag, ElementName=ReliquaryMultiplayerTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                                 Value="{Binding Tag, Mode=OneWay, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}">
+                                                                        <ProgressBar.Style>
+                                                                            <Style TargetType="ProgressBar" BasedOn="{StaticResource ReliquaryEstimateSegment}">
+                                                                                <Setter Property="Tag" Value="{StaticResource ReliquaryEstimateZero}" />
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowSoloTime, FallbackValue=False}" Value="True">
+                                                                                        <Setter Property="Tag" Value="{PluginSettings Plugin=HowLongToBeat, Path=Solo, FallbackValue={StaticResource ReliquaryEstimateZero}}" />
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </ProgressBar.Style>
+                                                                    </ProgressBar>
+                                                                    <Slider Style="{StaticResource ReliquaryEstimateMarker}"
+                                                                            Maximum="{Binding Tag, ElementName=ReliquaryMultiplayerTrack, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}"
+                                                                            Value="{Binding Game.Playtime, Mode=OneWay, Converter={StaticResource MathConverter}, ConverterParameter=x, FallbackValue=0}" />
+                                                                </Grid>
+                                                            </Grid>
+                                                        </Border>
+                                                        <Grid x:Name="ReliquaryHowLongToBeatEstimates">
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition />
+                                                                <ColumnDefinition />
+                                                            </Grid.ColumnDefinitions>
+                                                            <StackPanel x:Name="ReliquaryHowLongToBeatStory" Margin="0,0,6,0">
+                                                                <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <Style.Triggers>
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowMainTime, FallbackValue=False}" Value="True" />
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=MainStory, FallbackValue=False, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                    <Run Text="■ " Foreground="{DynamicResource ReliquaryEstimateStoryBrush}" /><Run Text="Main Story: " Foreground="{DynamicResource TextBrushDarker}" /><Run Text="{PluginSettings Plugin=HowLongToBeat, Path=MainStoryFormat, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                                <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <Style.Triggers>
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowExtraTime, FallbackValue=False}" Value="True" />
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=MainExtra, FallbackValue=False, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                    <Run Text="■ " Foreground="{DynamicResource ReliquaryEstimateExtrasBrush}" /><Run Text="Main + Extras: " Foreground="{DynamicResource TextBrushDarker}" /><Run Text="{PluginSettings Plugin=HowLongToBeat, Path=MainExtraFormat, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                                <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <Style.Triggers>
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowCoOpTime, FallbackValue=False}" Value="True" />
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=CoOp, FallbackValue=False, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                    <InlineUIContainer BaselineAlignment="Baseline">
+                                                                        <Rectangle Width="8" Height="8" Margin="0,0,3,0" Fill="{DynamicResource ReliquaryEstimateExtrasBrush}"
+                                                                                   Visibility="{Binding Visibility, ElementName=ReliquaryMultiplayerTrack}" />
+                                                                    </InlineUIContainer><Run Text="Co-op: " Foreground="{DynamicResource TextBrushDarker}" /><Run Text="{PluginSettings Plugin=HowLongToBeat, Path=CoOpFormat, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                            </StackPanel>
+                                                            <StackPanel x:Name="ReliquaryHowLongToBeatCompletion" Grid.Column="1" Margin="6,0,0,0">
+                                                                <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <Style.Triggers>
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowCompletionistTime, FallbackValue=False}" Value="True" />
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=Completionist, FallbackValue=False, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                    <Run Text="■ " Foreground="{DynamicResource ReliquaryEstimateCompletionBrush}" /><Run Text="Completionist: " Foreground="{DynamicResource TextBrushDarker}" /><Run Text="{PluginSettings Plugin=HowLongToBeat, Path=CompletionistFormat, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                                <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <Style.Triggers>
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowSoloTime, FallbackValue=False}" Value="True" />
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=Solo, FallbackValue=False, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                    <InlineUIContainer BaselineAlignment="Baseline">
+                                                                        <Rectangle Width="8" Height="8" Margin="0,0,3,0" Fill="{DynamicResource ReliquaryEstimateStoryBrush}"
+                                                                                   Visibility="{Binding Visibility, ElementName=ReliquaryMultiplayerTrack}" />
+                                                                    </InlineUIContainer><Run Text="Solo: " Foreground="{DynamicResource TextBrushDarker}" /><Run Text="{PluginSettings Plugin=HowLongToBeat, Path=SoloFormat, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                                <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource TextBrush}" TextWrapping="Wrap">
+                                                                    <TextBlock.Style>
+                                                                        <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                            <Style.Triggers>
+                                                                                <MultiDataTrigger>
+                                                                                    <MultiDataTrigger.Conditions>
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=ShowVsTime, FallbackValue=False}" Value="True" />
+                                                                                        <Condition Binding="{PluginSettings Plugin=HowLongToBeat, Path=Vs, FallbackValue=False, Converter={StaticResource MathConverter}, ConverterParameter='x &gt; 0'}" Value="True" />
+                                                                                    </MultiDataTrigger.Conditions>
+                                                                                    <Setter Property="Visibility" Value="Visible" />
+                                                                                </MultiDataTrigger>
+                                                                            </Style.Triggers>
+                                                                        </Style>
+                                                                    </TextBlock.Style>
+                                                                    <InlineUIContainer BaselineAlignment="Baseline">
+                                                                        <Rectangle Width="8" Height="8" Margin="0,0,3,0" Fill="{DynamicResource ReliquaryEstimateCompletionBrush}"
+                                                                                   Visibility="{Binding Visibility, ElementName=ReliquaryMultiplayerTrack}" />
+                                                                    </InlineUIContainer><Run Text="Versus: " Foreground="{DynamicResource TextBrushDarker}" /><Run Text="{PluginSettings Plugin=HowLongToBeat, Path=VsFormat, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </StackPanel>
+                                                    <Control Style="{StaticResource ReliquaryRivetedCorners}" />
+                                                </Grid>
+                                            </Border>
+                                            <Border x:Name="ReliquaryAchievementPreview" Margin="0,0,0,12" BorderThickness="1"
+                                                    BorderBrush="{DynamicResource ReliquaryEdgeLight}"
+                                                    Background="{DynamicResource ReliquaryPlateBrush}">
+                                                <Border.Style>
+                                                    <Style TargetType="Border">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{PluginSettings Plugin=PlayniteAchievements, Path=HasAchievements, FallbackValue=False}" Value="True">
+                                                                <Setter Property="Visibility" Value="Visible" />
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Border.Style>
+                                                <Grid>
+                                                    <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                                                    <StackPanel Margin="13,10">
+                                                        <DockPanel Margin="0,0,0,6" MinHeight="28">
+                                                            <Border DockPanel.Dock="Right" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                                                    BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1"
+                                                                    Padding="7,2" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                                <TextBlock Foreground="{DynamicResource ReliquaryTrophyGoldBrush}" FontWeight="SemiBold">
+                                                                    <Run Text="{PluginSettings Plugin=PlayniteAchievements, Path=UnlockedCount, FallbackValue=0, Mode=OneWay}" />
+                                                                    <Run Text=" / " />
+                                                                    <Run Text="{PluginSettings Plugin=PlayniteAchievements, Path=AchievementCount, FallbackValue=0, Mode=OneWay}" />
+                                                                </TextBlock>
+                                                            </Border>
+                                                            <ContentControl x:Name="ReliquaryAchievementGlyph"
+                                                                            Content="{DynamicResource ReliquaryPixelTrophy}"
+                                                                            Style="{StaticResource ReliquaryProgressCardGlyph}" />
+                                                            <TextBlock Text="Achievements" Style="{StaticResource ReliquaryProgressCardTitle}" />
+                                                        </DockPanel>
+                                                        <Border BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                                                                Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                                                Padding="1" Margin="0,0,0,7">
+                                                            <ProgressBar x:Name="ReliquaryAchievementProgress" Height="9" Maximum="100"
+                                                                         Panel.ZIndex="0"
+                                                                         Style="{StaticResource ReliquaryEstimateSegment}"
+                                                                         Foreground="{DynamicResource ReliquaryTrophyGoldBrush}"
+                                                                         Value="{PluginSettings Plugin=PlayniteAchievements, Path=ProgressPercentage, FallbackValue=0, Mode=OneWay}" />
+                                                        </Border>
+                                                        <ItemsControl x:Name="ReliquaryTrophyShelf"
+                                                                      ItemTemplate="{StaticResource ReliquaryTrophyTile}"
+                                                                      ItemsSource="{PluginSettings Plugin=PlayniteAchievements, Path=AchievementDefaultOrder, Converter={PluginConverter Plugin=ReliquaryCobblestone, Converter=TrophyShelfConverter}, FallbackValue={x:Null}}">
+                                                            <ItemsControl.ItemsPanel>
+                                                                <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                                                            </ItemsControl.ItemsPanel>
+                                                        </ItemsControl>
+                                                        <ContentControl x:Name="PlayniteAchievements_AchievementCompactList">
+                                                            <ContentControl.Style>
+                                                                <Style TargetType="ContentControl">
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding HasItems, ElementName=ReliquaryTrophyShelf}" Value="True">
+                                                                            <Setter Property="Visibility" Value="Collapsed" />
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </ContentControl.Style>
+                                                        </ContentControl>
+                                                    </StackPanel>
+                                                    <Control Style="{StaticResource ReliquaryRivetedCorners}" />
+                                                </Grid>
+                                            </Border>
+                                        </DockPanel>
+                                        <Border x:Name="ReliquaryTrailer" Margin="0,0,0,12"
+                                                Background="{DynamicResource ReliquaryWellBrush}"
+                                                BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1,0,1,1">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Visibility" Value="Collapsed" />
+                                                    <Style.Triggers>
+                                                        <MultiDataTrigger>
+                                                            <MultiDataTrigger.Conditions>
+                                                                <Condition Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=EnableVideoPlayer, FallbackValue=False}" Value="True" />
+                                                                <Condition Binding="{PluginSettings Plugin=ExtraMetadataLoader, Path=IsAnyVideoAvailable, FallbackValue=False}" Value="True" />
+                                                                <Condition Binding="{Binding Content.Visibility, ElementName=ExtraMetadataLoader_VideoLoaderControl, FallbackValue=Collapsed}" Value="Visible" />
+                                                            </MultiDataTrigger.Conditions>
+                                                            <Setter Property="Visibility" Value="Visible" />
+                                                        </MultiDataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <Grid>
+                                                <StackPanel>
+                                                    <ContentControl x:Name="ReliquaryTrailerBanner" Content="Trailer" Margin="-1,0"
+                                                                    Style="{StaticResource ReliquarySectionBanner}"
+                                                                    Tag="{DynamicResource ReliquaryPixelFilm}" />
+                                                    <Grid x:Name="ReliquaryTrailerBackdrop">
+                                                        <Border Background="{DynamicResource ReliquaryStoneBrush}" Opacity="0.44" IsHitTestVisible="False" />
+                                                        <Border IsHitTestVisible="False">
+                                                            <Border.Background>
+                                                                <LinearGradientBrush StartPoint="0.5,0" EndPoint="0.5,1">
+                                                                    <GradientStop Color="#A0111316" Offset="0" />
+                                                                    <GradientStop Color="#18111316" Offset="0.25" />
+                                                                    <GradientStop Color="#18111316" Offset="0.75" />
+                                                                    <GradientStop Color="#A0111316" Offset="1" />
+                                                                </LinearGradientBrush>
+                                                            </Border.Background>
+                                                        </Border>
+                                                        <Border x:Name="ReliquaryTrailerBezel" Margin="9,12" HorizontalAlignment="Center" Padding="3"
+                                                                Background="{DynamicResource ReliquaryPlateBrush}"
+                                                                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1"
+                                                                SnapsToDevicePixels="True">
+                                                            <Grid>
+                                                                <Border x:Name="ReliquaryTrailerScreen" Background="{DynamicResource ReliquaryShadowBrush}"
+                                                                        BorderBrush="{DynamicResource ReliquaryRimBrush}" BorderThickness="1" ClipToBounds="True"
+                                                                        Width="{Binding Width, ElementName=ReliquaryReading, Converter={StaticResource MathConverter}, ConverterParameter='Max(0, Min(780, x - 28))'}"
+                                                                        Height="{Binding Width, RelativeSource={RelativeSource Self}, Converter={StaticResource MathConverter}, ConverterParameter='x * 9 / 16'}">
+                                                                    <ContentControl x:Name="ExtraMetadataLoader_VideoLoaderControl"
+                                                                                    HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+                                                                </Border>
+                                                                <Control Margin="-3" Style="{StaticResource ReliquaryRivetedCorners}" />
+                                                            </Grid>
+                                                        </Border>
+                                                    </Grid>
+                                                </StackPanel>
+                                                <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Left" VerticalAlignment="Bottom" />
+                                                <Image Style="{StaticResource ReliquaryRivet}" HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+                                            </Grid>
+                                        </Border>
+                                        <StackPanel Name="PART_ElemNotes">
+                                            <TextBlock Text="{DynamicResource LOCNotesLabel}" Margin="0,15,0,5"
+                                                       Style="{DynamicResource BaseTextBlockStyle}" FontFamily="{DynamicResource ReliquaryLabelFont}"
+                                                           FontSize="19" FontWeight="Bold" />
+                                            <Separator Background="{DynamicResource PanelSeparatorBrush}" />
+                                            <TextBox Name="PART_TextNotes" IsReadOnly="True"
+                                                     BorderThickness="0"
+                                                     AcceptsReturn="True" TextWrapping="Wrap"
+                                                     Margin="-1,5,-1,5" Padding="0"/>
+                                        </StackPanel>
+
+                                        <StackPanel Name="PART_ElemDescription" HorizontalAlignment="Center"
+                                                    Width="{Binding Width, ElementName=ReliquaryReading, Converter={StaticResource MathConverter}, ConverterParameter='x'}">
+                                            <ContentControl x:Name="ReliquaryDescriptionBanner" Content="{DynamicResource LOCGameDescriptionTitle}"
+                                                            Margin="0,7,0,0" Style="{StaticResource ReliquarySectionBanner}"
+                                                            Tag="{DynamicResource ReliquaryPixelScroll}" />
+                                            <HtmlTextView Name="PART_HtmlDescription"
+                                                        MaxWidth="{Binding Width, ElementName=PART_ElemDescription}"
+                                                        ClipToBounds="True"
+                                                        Margin="0,16,0,5"
+                                                        HtmlFontSize="{DynamicResource ReliquaryReadingSize}"
+                                                        HtmlFontFamily="{DynamicResource FontFamily}"
+                                                        HtmlForeground="{DynamicResource TextColor}"
+                                                        LinkForeground="{DynamicResource GlyphColor}"
+                                                        ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                                        ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                                        pbeh:FocusBahaviors.BlockBringIntoViewRequest="True" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </TabItem>
+                        <TabItem x:Name="ReliquaryReferencesTab" Header="References" Tag="{DynamicResource ReliquaryPixelScroll}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Content.Visibility, ElementName=ReliquaryCobblestone_References, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <ContentControl x:Name="ReliquaryCobblestone_References" />
+                        </TabItem>
+                        <TabItem x:Name="ReliquaryRoutinesTab" Header="Routines" Tag="{DynamicResource ReliquaryPixelChecklist}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Content.Visibility, ElementName=ReliquaryCobblestone_Routines, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <ContentControl x:Name="ReliquaryCobblestone_Routines" />
+                        </TabItem>
+                        <TabItem Header="Achievements" Tag="{DynamicResource ReliquaryGlyphAchievement}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=PlayniteAchievements_AchievementDataGrid, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <HeaderedContentControl Header="Achievements" Tag="{DynamicResource ReliquaryPixelTrophy}" MinHeight="410"
+                                                     Style="{StaticResource ReliquaryPluginTabPanel}">
+                                <ContentControl x:Name="PlayniteAchievements_AchievementDataGrid"
+                                                Style="{StaticResource ReliquaryPluginListHost}" />
+                            </HeaderedContentControl>
+                        </TabItem>
+                        <TabItem Header="Activity" Tag="{DynamicResource ReliquaryGlyphActivity}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=GameActivity_PluginChartTime, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=ReliquaryCobblestone_GameActivityPanel, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <HeaderedContentControl Header="Activity" Tag="{DynamicResource ReliquaryPixelActivity}"
+                                                     Style="{StaticResource ReliquaryPluginTabPanel}">
+                                <Grid>
+                                    <ContentControl x:Name="ReliquaryCobblestone_GameActivityPanel" />
+                                    <ContentControl x:Name="GameActivity_PluginChartTime" MaxHeight="280">
+                                        <ContentControl.Style>
+                                            <Style TargetType="ContentControl">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding ElementName=ReliquaryCobblestone_GameActivityPanel, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </ContentControl.Style>
+                                    </ContentControl>
+                                </Grid>
+                            </HeaderedContentControl>
+                        </TabItem>
+                        <TabItem Header="Screenshots" Tag="{DynamicResource ReliquaryGlyphGallery}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <MultiDataTrigger>
+                                            <MultiDataTrigger.Conditions>
+                                                <Condition Binding="{Binding ElementName=ScreenshotUtilities_ScreenshotViewerControl, Path=Visibility, FallbackValue=Collapsed}" Value="Visible" />
+                                                <Condition Binding="{Binding ElementName=ScreenshotUtilities_ScreenshotViewerControl, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible" />
+                                            </MultiDataTrigger.Conditions>
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </MultiDataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=ScreenshotsVisualizer_PluginListScreenshotsVertical, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <HeaderedContentControl Header="Screenshots" Tag="{DynamicResource ReliquaryPixelGallery}" MinHeight="410"
+                                                     Style="{StaticResource ReliquaryPluginTabPanel}">
+                                <HeaderedContentControl.Resources>
+                                    <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                        <Setter Property="Padding" Value="9,4,9,6" />
+                                    </Style>
+                                </HeaderedContentControl.Resources>
+                                <StackPanel>
+                                    <ContentControl x:Name="ScreenshotUtilities_ScreenshotViewerControl" Style="{StaticResource ReliquaryPluginListHost}"
+                                                    Visibility="{PluginSettings Plugin=ScreenshotUtilities, Path=IsViewerControlVisible, FallbackValue=Collapsed, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <MultiDataTrigger>
+                                                        <MultiDataTrigger.Conditions>
+                                                            <Condition Binding="{Binding ElementName=ScreenshotUtilities_ScreenshotViewerControl, Path=Visibility, FallbackValue=Collapsed}" Value="Visible" />
+                                                            <Condition Binding="{Binding ElementName=ScreenshotUtilities_ScreenshotViewerControl, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible" />
+                                                        </MultiDataTrigger.Conditions>
+                                                        <Setter Property="Visibility" Value="Collapsed" />
+                                                    </MultiDataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <ContentControl x:Name="ScreenshotsVisualizer_PluginListScreenshotsVertical"
+                                                        Style="{StaticResource ReliquaryPluginListHost}" />
+                                    </Border>
+                                </StackPanel>
+                            </HeaderedContentControl>
+                        </TabItem>
+                        <TabItem Header="Related" Tag="{DynamicResource ReliquaryGlyphRelated}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ElementName=GameRelations_SimilarGamesControl, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ElementName=GameRelations_SameSeriesControl, Path=Content.Visibility, FallbackValue=Collapsed}" Value="Visible">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <StackPanel Margin="0,0,0,10">
+                                <StackPanel.Resources>
+                                    <Style x:Key="ReliquaryRelatedShelf" TargetType="HeaderedContentControl"
+                                           BasedOn="{StaticResource ReliquaryPluginTabPanel}">
+                                        <Setter Property="Margin" Value="0,0,0,8" />
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Content.Content.Visibility, RelativeSource={RelativeSource Self},
+                                                                          FallbackValue=Collapsed}" Value="Visible">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Cursor" Value="Hand" />
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Grid Background="{DynamicResource ReliquaryMeterWellBrush}" ClipToBounds="True">
+                                                        <ContentPresenter Margin="1" />
+                                                        <Border x:Name="CoverFrame" BorderThickness="1" IsHitTestVisible="False"
+                                                                BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" />
+                                                    </Grid>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="CoverFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                                                        </Trigger>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter TargetName="CoverFrame" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                    <Style TargetType="ScrollBar" BasedOn="{StaticResource {x:Type ScrollBar}}">
+                                        <Style.Triggers>
+                                            <Trigger Property="Orientation" Value="Horizontal">
+                                                <Setter Property="Height" Value="14" />
+                                                <Setter Property="Template">
+                                                    <Setter.Value>
+                                                        <ControlTemplate TargetType="ScrollBar">
+                                                            <Grid SnapsToDevicePixels="True" Margin="0,3,0,1">
+                                                                <Border Background="{DynamicResource ReliquaryMeterWellBrush}" BorderThickness="1"
+                                                                        BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" />
+                                                                <Track x:Name="PART_Track" Orientation="Horizontal">
+                                                                    <Track.DecreaseRepeatButton>
+                                                                        <RepeatButton Style="{DynamicResource ScrollBarTrackButton}" Command="ScrollBar.PageLeftCommand" />
+                                                                    </Track.DecreaseRepeatButton>
+                                                                    <Track.Thumb>
+                                                                        <Thumb Style="{DynamicResource ReliquaryCaptureThumb}" />
+                                                                    </Track.Thumb>
+                                                                    <Track.IncreaseRepeatButton>
+                                                                        <RepeatButton Style="{DynamicResource ScrollBarTrackButton}" Command="ScrollBar.PageRightCommand" />
+                                                                    </Track.IncreaseRepeatButton>
+                                                                </Track>
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </Setter.Value>
+                                                </Setter>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </StackPanel.Resources>
+                                <HeaderedContentControl Header="Similar games" Tag="{DynamicResource ReliquaryGlyphRelated}"
+                                                         Style="{StaticResource ReliquaryRelatedShelf}">
+                                    <ContentControl x:Name="GameRelations_SimilarGamesControl" MaxHeight="350" />
+                                </HeaderedContentControl>
+                                <HeaderedContentControl Header="Same series" Tag="{DynamicResource ReliquaryPixelLibrary}"
+                                                         Style="{StaticResource ReliquaryRelatedShelf}">
+                                    <ContentControl x:Name="GameRelations_SameSeriesControl" MaxHeight="350" />
+                                </HeaderedContentControl>
+                            </StackPanel>
+                        </TabItem>
+                        <TabItem x:Name="ReliquaryNewsTab" Header="Steam News" Tag="{DynamicResource ReliquaryGlyphNews}">
+                            <TabItem.Style>
+                                <Style TargetType="TabItem" BasedOn="{StaticResource ReliquaryTab}">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{PluginSettings Plugin=NewsViewer, Path=ReviewsAvailable, FallbackValue=False}" Value="True">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TabItem.Style>
+                            <HeaderedContentControl Header="Steam News" Tag="{DynamicResource ReliquaryPixelNews}"
+                                                     Style="{StaticResource ReliquaryPluginTabPanel}">
+                                <ContentControl x:Name="NewsViewer_NewsViewerControl" MinHeight="420" />
+                            </HeaderedContentControl>
+                        </TabItem>
+                    </TabControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+        <ControlTemplate.Triggers>
+            <DataTrigger Binding="{Binding Game.Favorite}" Value="True">
+                <Setter TargetName="ReliquaryFavorite" Property="ToolTip" Value="{DynamicResource LOCRemoveFavoriteGame}" />
+                <Setter TargetName="ReliquaryFavoriteGlyph" Property="Data" Value="{DynamicResource ReliquaryPixelStarFilled}" />
+            </DataTrigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+    <Style TargetType="{x:Type DetailsViewGameOverview}">
+        <Setter Property="Template" Value="{DynamicResource ReliquaryGameOverviewTemplate}" />
+    </Style>
+</ResourceDictionary>

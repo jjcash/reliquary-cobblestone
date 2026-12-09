@@ -1,0 +1,38 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" SnapsToDevicePixels="True" UseLayoutRounding="True">
+    <Border Margin="8" Background="{DynamicResource ReliquaryWellBrush}"
+            BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}">
+        <DockPanel>
+            <Border DockPanel.Dock="Top" Background="{DynamicResource ReliquaryPlateBrush}">
+                <Grid>
+                    <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                    <DockPanel Margin="10,8">
+                        <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelGlobe}" Style="{StaticResource ReliquaryPanelIcon}"
+                              Width="18" Height="18" Margin="0,0,8,0" />
+                        <TextBlock x:Name="ReferenceGameTitle" Style="{StaticResource ReliquaryPanelTitle}" FontSize="14" />
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="11,2,11,10">
+                <Button Content="Cancel" IsCancel="True" Style="{StaticResource ReliquaryPanelButton}" MinWidth="85" Margin="0,0,6,0" />
+                <Button x:Name="SaveReference" Content="Add link" IsDefault="True" Style="{StaticResource ReliquaryPanelButton}"
+                        Background="{DynamicResource ReliquarySelectionBrush}" MinWidth="90" />
+            </StackPanel>
+            <StackPanel Margin="11,5,11,5">
+                <Label Content="_Name" Target="{Binding ElementName=ReferenceName}" />
+                <TextBox x:Name="ReferenceName" MinHeight="25" Padding="5,3" AutomationProperties.Name="Link name" />
+                <Label x:Name="AddressLabel" Content="_Address" Target="{Binding ElementName=ReferenceAddress}" />
+                <TextBox x:Name="ReferenceAddress" MinHeight="25" Padding="5,3" AutomationProperties.Name="Link address" />
+                <Label Content="_Label" Target="{Binding ElementName=ReferenceLabel}" />
+                <ComboBox x:Name="ReferenceLabel" Style="{StaticResource ReliquaryBrassCombo}" Height="30"
+                          AutomationProperties.Name="Reference label" />
+                <StackPanel x:Name="StorageOptions" Visibility="Collapsed" Margin="0,8,0,0">
+                    <RadioButton x:Name="CopyReference" Content="Copy into Companion" IsChecked="True" Margin="1,3" />
+                    <RadioButton x:Name="LinkReference" Content="Link to existing file" Margin="1,3" />
+                </StackPanel>
+                <TextBlock x:Name="EditorFeedback" Margin="0,8,0,0" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"
+                           Foreground="{DynamicResource ReliquaryBrassLightBrush}" />
+            </StackPanel>
+        </DockPanel>
+    </Border>
+</Grid>

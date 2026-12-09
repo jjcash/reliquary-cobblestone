@@ -1,0 +1,104 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Margin="10" UseLayoutRounding="True">
+    <Grid.Resources>
+        <Style x:Key="SearchResult" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="9,6" />
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Plate" Background="{DynamicResource ReliquaryWellBrush}" Padding="{TemplateBinding Padding}"
+                                BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" Margin="0,0,0,3">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Plate" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassFrameBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Plate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    <Border Background="{DynamicResource ReliquaryWellBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+            BorderThickness="1" Padding="10">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Border Margin="0,0,0,8" BorderThickness="1" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                    Background="{DynamicResource ReliquaryMeterWellBrush}">
+                <Grid>
+                    <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                    <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                    <DockPanel Margin="9,2">
+                        <Path DockPanel.Dock="Left" Width="18" Height="18" Margin="0,0,9,0"
+                              Stretch="Uniform" VerticalAlignment="Center" RenderOptions.EdgeMode="Aliased"
+                              Data="{DynamicResource ReliquaryPixelSearch}" Fill="{DynamicResource ReliquaryBrassLightBrush}" />
+                        <Grid>
+                            <TextBox x:Name="Query" MinHeight="36" FontSize="16" MaxLength="200"
+                                     Foreground="{DynamicResource TextBrush}" CaretBrush="{DynamicResource ReliquaryBrassLightBrush}"
+                                     Background="Transparent" BorderThickness="0" VerticalContentAlignment="Center"
+                                     AutomationProperties.Name="Search games and commands" />
+                            <TextBlock Margin="3,0" VerticalAlignment="Center" IsHitTestVisible="False" Text="Search games and commands"
+                                       Foreground="{DynamicResource TextBrushDarker}">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Text, ElementName=Query}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </DockPanel>
+                </Grid>
+            </Border>
+            <ListBox x:Name="Results" Grid.Row="1" Padding="0,0,4,0" BorderThickness="0" Background="Transparent"
+                     ItemContainerStyle="{StaticResource SearchResult}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Quick Search results">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel>
+                            <Path DockPanel.Dock="Left" Width="19" Height="19" Margin="0,0,9,0" Stretch="Uniform" VerticalAlignment="Center"
+                                  Data="{Binding Glyph}" Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontSize="15" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding Detail}" Foreground="{DynamicResource TextBrushDarker}" TextTrimming="CharacterEllipsis" />
+                            </StackPanel>
+                        </DockPanel>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="Status" Grid.Row="2" Margin="1,8,0,6" TextWrapping="Wrap"
+                       Foreground="{DynamicResource ReliquaryBrassLightBrush}" AutomationProperties.LiveSetting="Polite" />
+            <DockPanel Grid.Row="3" LastChildFill="False">
+                <WrapPanel DockPanel.Dock="Left">
+                    <Button x:Name="OpenResult" MinHeight="32" MinWidth="112" Margin="0,0,5,3"
+                            ToolTip="Enter" Style="{DynamicResource ReliquaryBrassAction}" />
+                    <Button x:Name="PlayResult" Content="Play" MinHeight="32" MinWidth="65" Margin="0,0,5,3"
+                            ToolTip="Ctrl+Enter" Style="{DynamicResource ReliquaryBrassAction}" />
+                    <Button x:Name="QueueResult" Content="Queue" MinHeight="32" MinWidth="70" Margin="0,0,5,3"
+                            ToolTip="Shift+Enter" Style="{DynamicResource ReliquaryBrassAction}" />
+                </WrapPanel>
+                <Button x:Name="CloseSearch" DockPanel.Dock="Right" Content="Close" MinWidth="75" MinHeight="32"
+                        ToolTip="Esc" Style="{DynamicResource ReliquaryBrassAction}" />
+            </DockPanel>
+        </Grid>
+    </Border>
+</Grid>

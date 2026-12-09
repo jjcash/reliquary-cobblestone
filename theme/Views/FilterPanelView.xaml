@@ -1,0 +1,239 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="FilterPanelCheckBox" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+        <Setter Property="Margin" Value="7,2,6,0" />
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="CheckBox">
+                    <Border x:Name="FilterToggle" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" Padding="4,3">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Left" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                                    BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1"
+                                    Width="17" Height="17" Margin="0,0,7,0" VerticalAlignment="Center">
+                                <Grid>
+                                    <Path x:Name="CheckMark" Data="M0,4 H2 V6 H4 V4 H6 V2 H8 V0 H10 V4 H8 V6 H6 V8 H4 V10 H2 V8 H0 Z"
+                                          Style="{DynamicResource ReliquaryPanelIcon}" Width="11" Height="11" Visibility="Collapsed" />
+                                    <Border x:Name="MixedMark" Width="8" Height="2" Background="{DynamicResource ReliquaryBrassLightBrush}"
+                                            Visibility="Collapsed" />
+                                </Grid>
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" />
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                            <Setter TargetName="FilterToggle" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="MixedMark" Property="Visibility" Value="Visible" />
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="FilterToggle" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FilterToggle" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="FilterToggle" Property="Opacity" Value=".55" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="FilterPanelLabel" TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
+        <Setter Property="Margin" Value="8,9,7,2" />
+        <Setter Property="Padding" Value="1,0" />
+        <Setter Property="FontFamily" Value="{DynamicResource ReliquaryLabelFont}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+        <Style.Triggers>
+            <Trigger Property="Tag" Value="{StaticResource True}">
+                <Setter Property="Foreground" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+                <Setter Property="FontWeight" Value="Bold" />
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+
+    <Style x:Key="FilterPanelFilterSearchBox" TargetType="SearchBox" BasedOn="{StaticResource {x:Type SearchBox}}">
+        <Setter Property="Margin" Value="8,0,7,0" />
+        <Setter Property="ShowImage" Value="True" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="SearchBox">
+                    <Border x:Name="QueryPlate" Background="{DynamicResource ReliquaryMeterWellBrush}"
+                            BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+                        <Grid>
+                            <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+                            <DockPanel Margin="6,1">
+                                <ContentControl x:Name="PART_SeachIcon" DockPanel.Dock="Left" Margin="0,0,4,0">
+                                    <Path Data="{DynamicResource ReliquaryPixelSearch}" Style="{DynamicResource ReliquaryPanelIcon}" Width="13" Height="13" />
+                                </ContentControl>
+                                <ContentControl x:Name="PART_ClearTextIcon" DockPanel.Dock="Right" Cursor="Hand" Margin="4,0,0,0">
+                                    <Path Data="{DynamicResource ReliquaryPixelClose}" Style="{DynamicResource ReliquaryPanelIcon}" Width="10" Height="10" />
+                                </ContentControl>
+                                <TextBox x:Name="PART_TextInpuText" Background="Transparent" BorderThickness="0"
+                                         Padding="0" VerticalContentAlignment="Center" />
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                            <Setter TargetName="QueryPlate" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <ControlTemplate x:Key="ReliquaryFilterSelection" TargetType="FilterSelectionBoxBase">
+        <Border x:Name="Root" Background="{DynamicResource ReliquaryPlateBrush}"
+                BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+            <Grid>
+                <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                <ToggleButton x:Name="MainToggle" Focusable="False">
+                    <ToggleButton.Template>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border Background="Transparent" />
+                        </ControlTemplate>
+                    </ToggleButton.Template>
+                </ToggleButton>
+                <Path Data="M0,0 H7 L3.5,4 Z" Fill="{DynamicResource ReliquaryBrassLightBrush}" RenderOptions.EdgeMode="Aliased"
+                      Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False" />
+                <TextBlock x:Name="PART_TextFilterString" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource TextBrush}"
+                           Margin="7,0,34,0" VerticalAlignment="Center" IsHitTestVisible="False" />
+                <TextBox x:Name="PART_TextFilterInput" BorderThickness="0" Background="Transparent"
+                         VerticalContentAlignment="Center" Margin="5,1,37,1" Padding="1,0" />
+                <Button x:Name="PART_ButtonClearFilter" Margin="0,0,19,0" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Width="15" Height="23" BorderThickness="0" Padding="1" Background="Transparent"
+                        AutomationProperties.Name="{DynamicResource LOCClearFilters}">
+                    <Button.Style>
+                        <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                            <Setter Property="Visibility" Value="Collapsed" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsMouseOver, ElementName=Root}" Value="True">
+                                    <Setter Property="Visibility" Value="Visible" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Style>
+                    <Path Data="{DynamicResource ReliquaryPixelClose}" Style="{DynamicResource ReliquaryPanelIcon}" Width="9" Height="9" />
+                </Button>
+                <Popup x:Name="Popup" Placement="Bottom" Focusable="False" AllowsTransparency="True" StaysOpen="False"
+                       IsOpen="{Binding IsChecked, ElementName=MainToggle, Mode=TwoWay, Delay=100}"
+                       MinWidth="{Binding ActualWidth, ElementName=Root}" MaxHeight="300">
+                    <Border Background="{DynamicResource ReliquaryWellBrush}" BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}"
+                            BorderThickness="1" Padding="3">
+                        <ItemsControl x:Name="PART_ItemsPanel">
+                            <ItemsControl.Resources>
+                                <Style x:Key="FilterSelectionBoxItemStyle" TargetType="CheckBox" BasedOn="{StaticResource FilterPanelCheckBox}">
+                                    <Setter Property="Margin" Value="1" />
+                                </Style>
+                            </ItemsControl.Resources>
+                        </ItemsControl>
+                    </Border>
+                </Popup>
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource ReliquaryBrassLightBrush}" />
+            </Trigger>
+            <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="Root" Property="BorderBrush" Value="{DynamicResource ReliquaryFocusBrush}" />
+            </Trigger>
+            <Trigger SourceName="Popup" Property="IsOpen" Value="True">
+                <Setter TargetName="Root" Property="Background" Value="{DynamicResource ReliquarySelectionBrush}" />
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
+    <Style x:Key="FilterPanelFilterSelectionBox" TargetType="FilterSelectionBox" BasedOn="{StaticResource {x:Type FilterSelectionBox}}">
+        <Setter Property="Margin" Value="8,0,7,0" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Template" Value="{StaticResource ReliquaryFilterSelection}" />
+    </Style>
+    <Style x:Key="FilterPanelFilterEnumSelectionBox" TargetType="FilterEnumSelectionBox" BasedOn="{StaticResource {x:Type FilterEnumSelectionBox}}">
+        <Setter Property="Margin" Value="8,0,7,0" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Template" Value="{StaticResource ReliquaryFilterSelection}" />
+    </Style>
+    <Style x:Key="FilterPanelFilterStringSelectionBox" TargetType="FilterStringSelectionBox" BasedOn="{StaticResource {x:Type FilterStringSelectionBox}}">
+        <Setter Property="Margin" Value="8,0,7,0" />
+        <Setter Property="Height" Value="28" />
+        <Setter Property="Template" Value="{StaticResource ReliquaryFilterSelection}" />
+    </Style>
+    <Style TargetType="FilterPanel">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="FilterPanel">
+                    <Border x:Name="FilterSeam" Background="{DynamicResource ReliquaryStoneBrush}"
+                            BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1,0,0,0"
+                            Padding="4" SnapsToDevicePixels="True">
+                        <DockPanel Background="{DynamicResource ReliquaryWellBrush}">
+                            <Border DockPanel.Dock="Top" Background="{DynamicResource ReliquaryPlateBrush}"
+                                    BorderBrush="{DynamicResource ReliquaryBrassFrameBrush}" BorderThickness="1">
+                                <Grid>
+                                    <Control Template="{DynamicResource ReliquaryActionTrim}" Focusable="False" IsHitTestVisible="False" />
+                                    <DockPanel Margin="8,5,5,5">
+                                        <Button x:Name="PART_ButtonClose" DockPanel.Dock="Right" Margin="5,0,0,0"
+                                                Style="{DynamicResource ReliquaryPanelIconButton}"
+                                                AutomationProperties.Name="{DynamicResource LOCCloseLabel}"
+                                                ToolTip="{DynamicResource LOCCloseLabel}">
+                                            <Path Data="{DynamicResource ReliquaryPixelClose}" Style="{DynamicResource ReliquaryPanelIcon}" Width="12" Height="12" />
+                                        </Button>
+                                        <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelFunnel}"
+                                              Style="{DynamicResource ReliquaryPanelIcon}" Width="18" Height="18" Margin="1,0,7,0" />
+                                        <TextBlock Text="{DynamicResource LOCFilters}" Style="{DynamicResource ReliquaryPanelTitle}"
+                                                   AutomationProperties.HeadingLevel="Level1" />
+                                    </DockPanel>
+                                </Grid>
+                            </Border>
+                            <Button x:Name="PART_ButtonClear" DockPanel.Dock="Top" Margin="7,6,7,0"
+                                    Style="{DynamicResource ReliquaryPanelButton}" Content="{DynamicResource LOCClearFilters}" />
+                            <DockPanel DockPanel.Dock="Top" Margin="7,6,7,4">
+                                <Button x:Name="PART_ButtonDeleteFilter" DockPanel.Dock="Right" Margin="3,0,0,0"
+                                        Style="{DynamicResource ReliquaryPanelIconButton}"
+                                        AutomationProperties.Name="Delete preset" ToolTip="Delete preset">
+                                    <Path Style="{DynamicResource ReliquaryPanelIcon}"
+                                          Data="F0 M2,4 H5 V2 H11 V4 H14 V6 H2 Z M3,7 H13 V14 H11 V16 H5 V14 H3 Z M6,8 H7 V13 H6 Z M9,8 H10 V13 H9 Z" />
+                                </Button>
+                                <Button x:Name="PART_ButtonRenameFilter" DockPanel.Dock="Right" Margin="3,0,0,0"
+                                        Style="{DynamicResource ReliquaryPanelIconButton}"
+                                        AutomationProperties.Name="Rename preset" ToolTip="Rename preset">
+                                    <Path Style="{DynamicResource ReliquaryPanelIcon}"
+                                          Data="F0 M2,11 H4 V9 H6 V7 H8 V5 H10 V3 H12 V2 H14 V4 H16 V6 H14 V8 H12 V10 H10 V12 H8 V14 H6 V15 H2 Z M11,4 V6 H13 V7 H14 V5 H13 V4 Z M4,12 V14 H6 V12 Z" />
+                                </Button>
+                                <Button x:Name="PART_ButtonSaveFilter" DockPanel.Dock="Right" Margin="3,0,0,0"
+                                        Style="{DynamicResource ReliquaryPanelIconButton}"
+                                        AutomationProperties.Name="Save preset" ToolTip="Save preset">
+                                    <Path Style="{DynamicResource ReliquaryPanelIcon}"
+                                          Data="F0 M1,1 H12 V3 H14 V5 H15 V15 H1 Z M4,2 V7 H11 V2 H9 V5 H7 V2 Z M4,10 V14 H12 V10 Z" />
+                                </Button>
+                                <ComboBox x:Name="PART_ComboFilterPresets" Style="{DynamicResource ReliquaryBrassCombo}"
+                                          AutomationProperties.Name="{DynamicResource LOCFilters}" Height="28" FontSize="14" />
+                            </DockPanel>
+                            <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Padding="0,0,0,10">
+                                <StackPanel x:Name="PART_PanelItemsHost" />
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Settings FilterPanelPosition}" Value="Left">
+                            <Setter TargetName="FilterSeam" Property="BorderThickness" Value="0,0,1,0" />
+                        </DataTrigger>
+                        <DataTrigger Binding="{Settings ShowPanelSeparators}" Value="False">
+                            <Setter TargetName="FilterSeam" Property="BorderThickness" Value="0" />
+                        </DataTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

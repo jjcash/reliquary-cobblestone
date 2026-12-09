@@ -1,0 +1,14 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock x:Name="ActivitySummary" FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="13"
+                   TextWrapping="Wrap" Foreground="{DynamicResource ReliquaryBrassLightBrush}" Margin="0,0,0,8" />
+        <Border x:Name="ActivityChartFrame" BorderThickness="1" Padding="5" Margin="0,0,0,8"
+                BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" Background="{DynamicResource ReliquaryMeterWellBrush}">
+            <UniformGrid x:Name="ActivityChart" Rows="1" Height="64" />
+        </Border>
+        <TextBlock x:Name="SessionHeading" Text="Recent sessions" FontFamily="{DynamicResource ReliquaryActionFont}"
+                   Foreground="{DynamicResource ReliquaryBrassLightBrush}" FontSize="13" Margin="0,1,0,5" />
+        <StackPanel x:Name="RecentGameSessions" />
+    </StackPanel>
+</Grid>

@@ -1,0 +1,24 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      HorizontalAlignment="Left" SnapsToDevicePixels="True">
+    <Border Background="{DynamicResource ReliquaryPlateBrush}"
+            BorderBrush="{DynamicResource ReliquaryBrassShadowBrush}" BorderThickness="1">
+        <Grid>
+            <Border Background="{DynamicResource ReliquarySlateGrainBrush}" IsHitTestVisible="False" />
+            <DockPanel Margin="8,4,4,4">
+                <Path DockPanel.Dock="Left" Data="{DynamicResource ReliquaryPixelActivity}"
+                      Style="{DynamicResource ReliquaryPanelIcon}" Width="13" Height="13" Margin="0,0,7,0"
+                      IsHitTestVisible="False" />
+                <WrapPanel>
+                    <TextBlock Text="Last session" FontFamily="{DynamicResource ReliquaryActionFont}" FontSize="12"
+                               Foreground="{DynamicResource ReliquaryBrassLightBrush}" Margin="0,0,9,0"
+                               VerticalAlignment="Center" />
+                    <TextBlock x:Name="SessionDuration" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}"
+                               Margin="0,0,9,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="SessionDate" Foreground="{DynamicResource TextBrushDarker}"
+                               Margin="0,0,4,0" VerticalAlignment="Center" />
+                </WrapPanel>
+            </DockPanel>
+        </Grid>
+    </Border>
+</Grid>
